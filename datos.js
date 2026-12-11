@@ -1,0 +1,72 @@
+// ======================================================
+// DATOS DE LA PÁGINA
+// Este es el archivo para cambiar contenido sin tocar la lógica.
+// Es JavaScript: los textos van entre comillas "…" y cada
+// elemento de una lista [ … ] se separa con una coma.
+// ======================================================
+
+const DATOS = {
+
+  // ---------- CONTADORES ----------
+  // Fecha y hora de cada momento, en formato AAAA-MM-DDTHH:MM:SS-03:00
+  // (la T separa fecha de hora; -03:00 es la hora de Argentina).
+  // En index.html, cada contador dice qué clave usa: data-contador="noviazgo".
+  contadores: {
+    noviazgo:     "2026-01-01T08:00:00-03:00",
+    nosConocimos: "2025-04-12T03:00:00-03:00",
+    reencuentro:  "2025-10-25T03:00:00-03:00",
+    primeraCita:  "2025-11-15T21:00:00-03:00",
+  },
+
+  // ---------- DIARIO "EL DÍA QUE ME ANIME" ----------
+  // Cada día es una lista de 2 o 3 valores:
+  //   ["fecha AAAA-MM-DD", "texto", "marca opcional"]
+  // Marca: "key" = día especial (dorado), "goal" = el golazo (azul).
+  // Si el texto lleva comillas adentro, escribilas como \".
+  // Mantené las líneas en orden de fecha.
+  diario: [
+    ["2025-11-15","tengo pánico de verte porque sé todo lo que me podes generar, pero no puedo negar lo contenta que estoy de animarme y que me animes a hacerlo.","key"],
+    ["2025-11-16","hoy te vi y me explotaste el corazón de felicidad, paz y amor."],
+    ["2025-11-17","sentí que te amaba desde la primera vez que te miré a los ojos y el día que se nos dio vernos lo confirme."],
+    ["2025-11-18","hoy tengo una mezcla de pensamientos. Hoy para mi es muy difícil apostar por amor, pero a su vez no quisiera dejarte ir."],
+    ["2025-11-19","me acabo de acostar, pienso en vos y todo lo que se me viene a la cabeza es lindo. Pienso también a en lo contenta que estoy de animarme a conocerte."],
+    ["2025-11-20","amo descubrir cada día esa forma de ser tan linda que tenes porque con ella haces que algo tan simple se vuelva especial, cómo parar dos segundos lo que estamos haciendo para irte a la cocina a HACERME UNA ROSA DE PAPEL."],
+    ["2025-11-21","tengo dos caminos, salir corriendo o seguir caminando y ver que tan lindo es ese camino. El primer camino no me cierra porque seguro después de una semana estoy con un nudo en la garganta porque estoy haciendo algo en contra de mi voluntad y el segundo me dice que siga, que es por acá."],
+    ["2025-11-22","hoy te vi. Pensé que había bajado la espuma después de una semana sin vernos, pero me equivoqué. Cuando bajé me estabas esperando ahí, tan lindo del lado del frente de mi casa. Cruzaste, me miraste, me besaste, me abrazaste y se me paró la vida por un segundito. Pasamos unas horas hermosas juntos y con cada charla, con cada mimo, con cada sonrisa, con cada mirada, con cada beso y con cada abrazo re confirme lo que siento por vos, que te amo.","key"],
+    ["2025-11-23","hoy nos besamos el alma con todas nuestras conversaciones. Vos con tus amigos, yo con mis amigas y aún así conectados y disfrutándonos."],
+    ["2025-11-24","hoy nos dijimos te quiero por primera vez, pero los dos sabemos que no fue la primera vez. Nos lo dijimos sin decir nada infinidad de veces, incluso cuando nos vimos por primera vez, como te escribí hace unos días.","key"],
+    ["2025-11-25","Cuarta cita, te miro a los ojos y me derrito de amor. No se como me va a entrar tanto amor en mi cuerpo, pero haremos que entre porque es de mis cosas preferidas en la vida y vos elevaste aún más esa preferencia con tu amor. Me regalaste una cajita llena de vales, amo todo lo que haces por mi y tu manera de demostrar tu amor."],
+    ["2025-11-26","sueño con tener a mi lado a una persona que me de ganas de vivir la vida. Te cuento algo? Hoy me levante con tu alegría, te miro a vos y encuentro todo eso que buscaba. No necesito nada mas."],
+    ["2025-11-27","Logras que todo sea más liviano al lado tuyo. Haces que cada segundo con vos sea perfecto."],
+    ["2025-11-29","hoy te dije que te amaba, no aguanté.","key"],
+    ["2025-11-30","hoy tengo que decirte gracias por quedarte, aún cuando todavía estoy aprendiendo a sentirme a salvo en una relación."],
+    ["2025-12-07","hoy no te pude ver, pero te escuché. Escucharte me hizo desear más verte. Es increíble como hasta con tu voz me sigo enamorando."],
+    ["2025-12-08","no aguanto las ganas de verte."],
+    ["2025-12-09","Siempre soñé y me imaginé al lado de una persona que me llene del amor que se que merezco, pero vos superas todo."],
+    ["2025-12-10","cuando pienso que ya no podes ser mejor de lo que ya sos, venis y me sorprendes con una acción hermosa."],
+    ["2025-12-11","admiro tanto tu forma de ser."],
+    ["2025-12-12","haces que quiera darle la espalda a todos mis miedos."],
+    ["2025-12-13","te miro y me pregunto que fue lo que hice tan bien en esta vida para que me regale una sonrisa como la tuya."],
+    ["2025-12-14","hoy me abrazaste los sentimientos como nunca nadie antes lo había hecho. Agarras todos mis miedos, te los apropias y me transmitis calma."],
+    ["2025-12-15","arranco una vez más la semana con tu sonrisa, con tus ganas, con tu humor tan dulce, y con mis pocas ganas de alejarme de vos. Siento que voy a contar los días para volverte a ver"],
+    ["2025-12-21","hoy me puse a pensar y jamás en mi vida le dije a alguien que lo amaba a DOS SEMANAS de salir, me fijé y realmente fue dos sábados desp del primero, a veces pienso que es una locura, pero no me puedo retractar porque es la verdad.","key"],
+    ["2025-12-24","estuviste todo el día conmigo, haciéndome compañía mientras trabajaba, Te miraba en los momentos libres y te veía lleno de esa tranquilidad que te caracteriza dibujando. Gracias por compartir esa calma conmigo."],
+    ["2025-12-25","me regalaste a pan dulce, pienso dormir con el para sentirte cerca siempre. También me regalaste el dibujito que me hiciste creer que habías tirado. Sos increíble."],
+    ["2025-12-31","no aguanto más estos nervios, primer salida juntos y conociendo una gran parte de tu mundo: tus amigos. Que lindo se siente que me hagas parte."],
+    ["2026-01-01","nos pusimos de novios en una canchita, te juro que no aguantaba más","goal"],
+    ["2026-01-10","conocí a tu increíble familia, me quiero quedar a vivir acá"]
+  ],
+
+  // ---------- MI TOP 10 ----------
+  // En orden, del 1 al 10.
+  topSofi: [
+    "El 1 de enero: el golazo",
+    "El viaje al sur",
+    "Cattaneo",
+    "La cancha de Boca",
+    "Las fiestas juntos",
+    "Nuestra primera cita",
+    "Conocer a tu familia",
+    "Brasil",
+  ],
+};
