@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un golazo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Caveat:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierna, íntima, con aire; una carta de amor que se recorre.
+   IDEA: un diario personal y una cancha: el golazo del 1 de enero.
+   PICTURE: un arco dibujado con un corazón en la red.
+   COLOUR and TYPE: rosa rubor dominante, bordó para el texto, azul y oro de guiño; Fraunces + Caveat + Nunito Sans.
+   LAYOUT: una columna, capítulos con su contador, calendario del diario. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6dcd6,#26141a);--paper:light-dark(#fff7f4,#331d24);--ink:light-dark(#3a1220,#f7e4e0);
+--soft:light-dark(#8a5563,#c9a3ab);--line:light-dark(#e8c3bb,#4d2c36);
+--blue:light-dark(#0b3f8c,#5d8fe0);--gold:light-dark(#b8860b,#e6b84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(36px,6vw,80px) max(6vw,18px);max-width:760px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}
+#lock.gone{display:none}
+.lockbox{width:min(440px,100%);text-align:center}
+.lockbox svg{width:100%;height:auto;max-height:42vh}
+.lockbox h1{font-size:clamp(30px,8vw,44px);margin:18px 0 6px}
+.lockbox p{color:var(--soft);margin:0 0 18px}
+.lockbox form{display:flex;gap:8px}
+.lockbox input{flex:1;font:16px "Nunito Sans",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-height:48px}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:700}
+#hint{min-height:1.6em;margin-top:12px;font-family:Caveat,cursive;font-size:22px;color:var(--soft)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+<div id="lock">
+  <div class="lockbox">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <defs><pattern id="net" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0L14 14M14 0L0 14" stroke="currentColor" stroke-width="1" opacity=".25"/></pattern></defs>
+      <ellipse cx="160" cy="186" rx="140" ry="10" fill="currentColor" opacity=".08"/>
+      <rect x="40" y="30" width="240" height="150" fill="url(#net)" style="color:var(--soft)"/>
+      <path d="M40 182V30h240v152" fill="none" stroke="var(--paper)" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M40 182V30h240v152" fill="none" stroke="var(--blue)" stroke-width="3" opacity=".5"/>
+      <path d="M160 150c-30-20-48-36-48-56 0-14 11-24 24-24 10 0 18 6 24 15 6-9 14-15 24-15 13 0 24 10 24 24 0 20-18 36-48 56z" fill="var(--gold)"/>
+      <path d="M128 88c2-8 8-12 15-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+    </svg>
+    <h1>¿Qué somos nosotros dos?</h1>
+    <p>Me lo dijiste una vez, parado adentro de un arco.</p>
+    <form id="lockform" autocomplete="off">
+      <input id="answer" aria-label="Respuesta" placeholder="Escribí tu respuesta">
+      <button class="btn">Entrar</button>
+    </form>
+    <div id="hint" aria-live="polite"></div>
+  </div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+
+<style>
+.hero{text-align:center;padding-top:clamp(56px,10vw,110px)}
+.kicker{font-family:Caveat,cursive;font-size:26px;color:var(--soft)}
+.hero h1{font-size:clamp(40px,11vw,64px);margin:4px 0 22px}
+.count{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.unit{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:74px}
+.unit b{display:block;font:600 clamp(26px,7vw,36px)/1 Fraunces,serif;font-variant-numeric:tabular-nums}
+.unit span{font-size:13px;color:var(--soft)}
+.since{margin-top:14px;color:var(--soft);font-size:15px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+#confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+<style>
+.topnav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 10px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover{background:var(--paper)}
+#up{position:fixed;right:16px;bottom:18px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:22px;box-shadow:0 6px 18px rgb(0 0 0 / .2);opacity:0;pointer-events:none;transition:opacity .2s}
+#up.show{opacity:1;pointer-events:auto}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+</style>
+<nav class="topnav" id="top"><a href="#inicio">Inicio</a><a href="#historia">Historia</a><a href="#diario">Diario</a><a href="#wrapped">Wrapped</a><a href="#lugares">Lugares</a><a href="#top10">Top 10</a></nav>
+<button id="up" aria-label="Volver arriba">↑</button>
+<header class="band hero" id="inicio">
+  <div class="kicker">Para Mati, de Sofi</div>
+  <h1>Un año de golazo</h1>
+  <div class="count" data-since="2026-01-01T08:00:00-03:00"></div>
+  <p class="since">de novios, desde el 1 de enero de 2026</p>
+</header>
+
+<style>
+.sect-title{font-size:clamp(30px,7vw,42px);margin-bottom:8px}
+.lead{color:var(--soft);margin:0 0 28px}
+.chap{position:relative;padding:0 0 44px 34px;border-left:2px dashed var(--line);margin-left:8px}
+.chap:last-child{padding-bottom:0}
+.chap::before{content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--bg)}
+.chap .date{font-family:Caveat,cursive;font-size:24px;color:var(--blue)}
+.chap h3{font-size:clamp(24px,6vw,30px);margin:2px 0 10px}
+.chap p{margin:0 0 14px}
+.chap .count{justify-content:flex-start}
+.chap .unit{min-width:62px;padding:8px 10px}
+.chap .unit b{font-size:24px}
+.chat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 16px;display:grid;gap:8px}
+.msg{max-width:85%;padding:8px 13px;border-radius:16px;background:var(--bg);font-size:16px}
+.msg.me{justify-self:end;background:var(--blue);color:#fff}
+.msg small{display:block;font-size:12px;opacity:.7}
+</style>
+<section class="band" id="historia">
+  <h2 class="sect-title">Nuestra historia</h2>
+  <p class="lead">Cuatro momentos, y el tiempo que pasó desde cada uno.</p>
+
+  <article class="chap">
+    <div class="date">12 de abril de 2025 · 3 de la mañana</div>
+    <h3>Morocco</h3>
+    <p>¿Quién iba a pensar que por ir a segundear a una amiga iba a conocer al amor de mi vida? Era de madrugada, ella estaba en el baño y yo en el patio con mi otra amiga, cuando apareciste vos. Le preguntaste a ella si me podía decir algo: que yo era la más hermosa de todo el boliche. Me puse toda roja.</p>
+    <p>Esa noche descubrimos que los dos éramos de Virgo y que vos cumplías un día antes que yo. No te creí hasta ver tu DNI. Me pediste un beso en el cachete y te lo di en la boca. Ahí empezó todo, aunque todavía no lo sabíamos.</p>
+    <div class="chat">
+      <div class="msg">Veni a bailar conmigo<small>3:35 a. m.</small></div>
+      <div class="msg me">unas ganas de quedarme<small>4:38 a. m.</small></div>
+      <div class="msg">ay hermosa, mi noche fue un 10 solo por vos<small>4:44 a. m.</small></div>
+    </div>
+    <button class="skybtn" id="openSky"><span aria-hidden="true">✦</span> Ver el cielo de esa noche</button>
+    <div class="count" data-since="2025-04-12T03:00:00-03:00"></div>
+  </article>
+
+  <article class="chap">
+    <div class="date">25 de octubre de 2025 · 3 de la mañana</div>
+    <h3>¿Te acordás de mí?</h3>
+    <p>Hay cosas que necesitan su tiempo. Mis pensamientos tuvieron que calmarse, mi corazón tuvo que sanar y yo tuve que entender qué quería de verdad al lado mío: alguien bueno, alegre, con ganas de vivir la vida. Cada respuesta tenía tu nombre.</p>
+    <p>Te pensé una semana entera, deseando cruzarte. Y esa noche, mientras bailaba con mis amigas, escuché una voz detrás mío: "Hola Sofi, ¿te acordás de mí?". Lo que tanto había deseado estaba ahí.</p>
+    <div class="count" data-since="2025-10-25T03:00:00-03:00"></div>
+  </article>
+
+  <article class="chap">
+    <div class="date">15 de noviembre de 2025 · 9 de la noche</div>
+    <h3>Primera cita</h3>
+    <p>Llegué a tu casa a las nueve de la noche y el tiempo dejó de existir. Hubo ñoquis, cartas, música y charlas infinitas. Nos besamos infinidad de veces. Me hiciste una rosa de papel. Con una lapicera nos buscamos los lunares y nos dibujamos la piel: yo te hice un osito, vos me escribiste a mí.</p>
+    <p>No queríamos dormir para no perdernos ni un minuto. A las siete de la mañana cerramos los ojos, y a las dos horas ya nos estábamos buscando de nuevo. Después, arándanos y frutillas porque sabías que me gustaban, y mates hasta la tarde. Fue uno de los días más lindos de mi vida.</p>
+    <div class="count" data-since="2025-11-15T21:00:00-03:00"></div>
+  </article>
+
+  <article class="chap">
+    <div class="date">1 de enero de 2026 · 8 de la mañana</div>
+    <h3>Un golazo</h3>
+    <p>Empezaba un año nuevo y yo empezaba a conocer tu mundo: tus amigos, tu gente. En medio de la fiesta, en una cancha, me agarraste la mano, te paraste adentro del arco y me dijiste que nosotros dos éramos eso: un golazo.</p>
+    <p>Vos querías esperar a marzo, a la montaña. Yo ya no aguantaba más. Y ahí, en el primer día del año, me pediste ser tu novia. El mejor gol de mi vida.</p>
+    <div class="count" data-since="2026-01-01T08:00:00-03:00"></div>
+  </article>
+</section>
+
+<style>
+.diary-intro{background:var(--paper);border:1px solid var(--line);border-radius:6px 18px 18px 6px;padding:22px 22px 22px 28px;margin:0 0 30px;box-shadow:inset 6px 0 0 var(--gold);font-family:Caveat,cursive;font-size:25px;line-height:1.35}
+.month{margin:0 0 26px}
+.month h3{font-size:22px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{text-align:center;font-size:13px;color:var(--soft)}
+.day{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font:600 16px "Nunito Sans",sans-serif;border:0;background:transparent;color:var(--soft);opacity:.45}
+.day.on{opacity:1;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);min-height:40px}
+.day.on:hover{border-color:var(--gold)}
+.day.key{background:var(--gold);color:#fff;border-color:var(--gold)}
+.day.goal{background:var(--blue);color:#fff;border-color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin:-6px 0 24px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="band" id="diario">
+  <h2 class="sect-title">El día que me anime</h2>
+  <p class="lead">Lo que escribí cada día, sin que lo supieras. Tocá un día para abrirlo.</p>
+  <div class="diary-intro">Un regalo que te voy a dar el día que me anime a decirte que te amo. Mientras tanto no quiero guardarme nada de todo lo que estoy sintiendo, por eso decidí escribir una frase por día para expresar como me siento.</div>
+  <div class="legend"><span><i style="background:var(--paper);border:1px solid var(--line)"></i>Día con nota</span><span><i style="background:var(--gold)"></i>Día especial</span><span><i style="background:var(--blue)"></i>El golazo</span></div>
+  <div id="months"></div>
+</section>
+
+<style>
+#sheet{position:fixed;inset:0;z-index:40;background:rgb(30 10 16 / .55);display:none;place-items:center;padding:18px}
+#sheet.open{display:grid}
+.page{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--paper);border-radius:8px 20px 20px 8px;box-shadow:inset 6px 0 0 var(--gold),0 20px 50px rgb(0 0 0 / .3);padding:26px 24px 20px 32px;animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(16px);opacity:0}}
+.page .pd{font-family:Caveat,cursive;font-size:24px;color:var(--blue)}
+.page .pt{font-family:Caveat,cursive;font-size:clamp(26px,7vw,31px);line-height:1.3;margin:8px 0 22px;white-space:pre-line}
+.nav{display:flex;justify-content:space-between;gap:8px}
+.nav button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.nav button:disabled{opacity:.3}
+footer{text-align:center;color:var(--soft);font-family:Caveat,cursive;font-size:24px;padding-bottom:70px}
+</style>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="pd">
+  <div class="page">
+    <div class="pd" id="pd"></div>
+    <div class="pt" id="pt"></div>
+    <div class="nav"><button id="prev">← Anterior</button><button id="close">Cerrar</button><button id="next">Siguiente →</button></div>
+  </div>
+</div>
+
+<style>
+.wr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.wr::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(330px,86%);scroll-snap-align:center;aspect-ratio:9/14;border-radius:26px;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
+.card.c1{background:linear-gradient(160deg,#0b3f8c,#082a5e)}
+.card.c2{background:linear-gradient(160deg,#c98a2b,#8a4f12)}
+.card .tag{font-weight:700;font-size:14px;opacity:.85}
+.card h3{font-size:clamp(30px,8vw,38px)}
+.card .big{font:600 clamp(110px,32vw,150px)/.9 Fraunces,serif;color:#ffe08a;font-variant-numeric:tabular-nums}
+.card p{margin:0;font-size:16px;line-height:1.45}
+.card svg{width:56%;align-self:center;filter:drop-shadow(0 10px 14px rgb(0 0 0 / .25))}
+.words{display:flex;flex-direction:column;gap:2px;font:600 clamp(40px,12vw,54px)/1.05 Fraunces,serif;color:#ffe08a}
+.words span:nth-child(2){padding-left:.6em;color:#fff}.words span:nth-child(3){padding-left:1.2em}
+.dialog{display:grid;gap:10px}
+.dialog p{margin:0;padding:10px 16px;border-radius:18px;font:600 22px/1.2 "Nunito Sans",sans-serif;max-width:80%}
+.dialog .him{background:#fff;color:#0b3f8c;justify-self:start}
+.dialog .me{background:#0b3f8c;color:#fff;justify-self:end}
+.wrnav{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.wrnav button{min-height:44px;min-width:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:18px}
+</style>
+<section class="band" id="wrapped">
+  <h2 class="sect-title">Nuestro año, en números</h2>
+  <p class="lead">Deslizá para ver cada tarjeta.</p>
+  <div class="wr" id="wr">
+    <div class="card c1">
+      <span class="tag">Wrapped de Mati y Sofi</span>
+      <h3>Un año juntos tiene sus estadísticas</h3>
+      <p>Y como soy de datos, las fui contando. Deslizá.</p>
+    </div>
+    <div class="card c2">
+      <span class="tag">Roles de canela compartidos</span>
+      <svg viewBox="0 0 120 90" aria-hidden="true">
+        <ellipse cx="60" cy="72" rx="52" ry="12" fill="#fff" opacity=".9"/>
+        <ellipse cx="60" cy="52" rx="44" ry="26" fill="#e9a95a"/>
+        <ellipse cx="60" cy="46" rx="44" ry="24" fill="#f3c27e"/>
+        <path d="M60 46c4 0 6-3 5-6s-6-5-10-3-7 7-5 12 9 9 16 8 14-7 14-15-8-16-19-17-22 4-26 13" fill="none" stroke="#a5652a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M30 40c10-6 30-4 38 2M46 56c10 4 26 2 34-4" stroke="#fff8ee" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>
+      </svg>
+      <div class="big" data-n="3">0</div>
+      <p>El primero fue en nuestra segunda cita, el 22 de noviembre: ese que tanto querías invitarme desde la noche que nos conocimos.</p>
+    </div>
+    <div class="card c1">
+      <span class="tag">"Te amo" en nuestro WhatsApp</span>
+      <svg viewBox="0 0 120 90" aria-hidden="true">
+        <path d="M60 82C30 62 14 48 14 30 14 17 24 8 36 8c10 0 18 6 24 15 6-9 14-15 24-15 12 0 22 9 22 22 0 18-16 32-46 52z" fill="#e6b84a"/>
+        <path d="M30 26c2-7 8-11 14-11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+      </svg>
+      <div class="big" data-n="3806" style="font-size:clamp(68px,19vw,92px)">0</div>
+      <p>Unos 10 por día desde que me animé a decírtelo. Y no pienso bajar el promedio.</p>
+    </div>
+    <div class="card c2">
+      <span class="tag">"Te extraño" en nuestro WhatsApp</span>
+      <div class="big" data-n="672">0</div>
+      <p>Por cada "te extraño" hay más de cinco "te amo". Las cuentas cierran.</p>
+    </div>
+    <div class="card c1">
+      <span class="tag">Apodos del año</span>
+      <div class="words"><span>churrito</span><span>churrita</span><span>pichurrita</span></div>
+      <p>Y la lista sigue creciendo.</p>
+    </div>
+    <div class="card c2">
+      <span class="tag">Mi momento favorito del año</span>
+      <div class="dialog"><p class="him">Se viene…</p><p class="me">¿Qué?</p><p class="him">Se viene.</p></div>
+      <p>Y después, una lluvia de besos. No hay mejor forma de despertarme.</p>
+    </div>
+  </div>
+  <div class="wrnav"><button id="wprev" aria-label="Tarjeta anterior">←</button><button id="wnext" aria-label="Tarjeta siguiente">→</button></div>
+</section>
+
+<style>
+.turn{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
+.turn ol{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;counter-reset:n}
+.turn li{display:flex;align-items:center;gap:10px;counter-increment:n}
+.turn li::before{content:counter(n);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:700;font-size:15px}
+.turn input{flex:1;font:16px "Nunito Sans",sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ghost{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px dashed var(--soft);background:transparent;color:var(--soft)}
+#topmsg{color:var(--soft);font-size:15px}
+[hidden]{display:none!important}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
+.col{border-radius:20px;padding:20px;color:#fff}
+.col.m{background:var(--blue)}.col.s{background:#a8701d}
+.col h3{font-size:26px;margin-bottom:12px}
+.col ol{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.col li::marker{font-weight:700;color:#ffe08a}
+.note{font-size:13px;opacity:.8;margin:12px 0 0}
+</style>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button:disabled{opacity:.45;cursor:default}
+.mapbox{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:12px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox text{font-family:"Nunito Sans",sans-serif;font-weight:700}
+.stops{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.stops li{display:flex;gap:12px;align-items:flex-start}
+.stops b.n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#fff;font-size:14px}
+.stops span{display:block;font-size:14px;color:var(--soft)}
+.mapnote{font-size:13px;color:var(--soft);margin:10px 0 0}
+</style>
+<section class="band" id="lugares">
+  <h2 class="sect-title">Nuestros lugares</h2>
+  <p class="lead">Donde fue pasando lo nuestro.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="pBA">Buenos Aires</button>
+    <button role="tab" aria-selected="false" data-p="pSur">El sur</button>
+    <button role="tab" aria-selected="false" disabled>Brasil · pronto</button>
+  </div>
+
+  <div id="pBA" class="panel">
+    <div class="mapbox">
+      <svg viewBox="0 0 360 250" role="img" aria-label="Mapa ilustrado de Buenos Aires con nuestros lugares">
+        <rect width="360" height="250" fill="var(--bg)"/>
+        <path d="M210 0H360V250H330C300 200 270 150 250 100 235 60 220 30 210 0Z" fill="#9cc3e6" opacity=".55"/>
+        <text x="300" y="215" fill="var(--blue)" font-size="12" opacity=".8">Río de la Plata</text>
+        <path d="M205 0C218 34 232 66 246 104 262 148 290 196 322 250" fill="none" stroke="var(--line)" stroke-width="7" stroke-linecap="round"/>
+        <text x="182" y="186" fill="var(--soft)" font-size="11" transform="rotate(-62 182 186)">Costanera Norte</text>
+        <circle cx="96" cy="78" r="46" fill="var(--line)" opacity=".5"/>
+        <text x="62" y="140" fill="var(--soft)" font-size="12">Belgrano</text>
+        <g><path d="M96 74c0-9 6-15 13-15s13 6 13 15c0 10-13 22-13 22S96 84 96 74z" transform="translate(-13 -6)" fill="var(--gold)"/><text x="96" y="72" text-anchor="middle" fill="#fff" font-size="12">3</text></g>
+        <g><path d="M0 0c0-9 6-15 13-15s13 6 13 15c0 10-13 22-13 22S0 10 0 0z" transform="translate(239 132)" fill="var(--blue)"/><text x="252" y="137" text-anchor="middle" fill="#fff" font-size="12">1</text></g>
+        <g><path d="M0 0c0-9 6-15 13-15s13 6 13 15c0 10-13 22-13 22S0 10 0 0z" transform="translate(268 168)" fill="var(--blue)"/><text x="281" y="173" text-anchor="middle" fill="#fff" font-size="12">2</text></g>
+      </svg>
+    </div>
+    <ol class="stops">
+      <li><b class="n" style="background:var(--blue)">1</b><div>Morocco, Costanera Norte<span>12 de abril de 2025 · donde nos conocimos</span></div></li>
+      <li><b class="n" style="background:var(--blue)">2</b><div>The Bow, Costanera Norte<span>25 de octubre de 2025 · el reencuentro</span></div></li>
+      <li><b class="n">3</b><div>Melaza, Belgrano<span>22 de noviembre de 2025 · nuestro primer rol de canela</span></div></li>
+    </ol>
+    <p class="mapnote">Mapa ilustrado, no está a escala.</p>
+  </div>
+
+  <div id="pSur" class="panel" hidden>
+    <div class="mapbox">
+      <svg viewBox="0 0 360 290" role="img" aria-label="Recorrido ilustrado por los refugios de El Bolsón">
+        <rect width="360" height="290" fill="var(--bg)"/>
+        <path d="M0 230L60 150 100 190 170 80 220 140 270 50 330 130 360 100V290H0Z" fill="#7fa37a" opacity=".35"/>
+        <path d="M0 260L80 200 140 240 210 170 290 230 360 190V290H0Z" fill="#5e8a5a" opacity=".35"/>
+        <path d="M270 50l-14 20h28zM170 80l-12 18h24z" fill="#fff" opacity=".8"/>
+        <path d="M44 262C70 240 82 222 92 206S130 178 150 166" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+        <path d="M150 166C180 168 210 178 232 194" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+        <path d="M228 204C206 192 178 182 156 176" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/>
+        <path d="M150 166C160 140 178 118 198 104S240 76 274 70" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+        <path d="M282 78C300 120 290 180 230 230S110 270 52 268" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/>
+        <g font-size="12" text-anchor="middle" fill="#fff">
+          <circle cx="40" cy="264" r="13" fill="var(--ink)"/><text x="40" y="268">B</text>
+          <circle cx="92" cy="206" r="13" fill="var(--blue)"/><text x="92" y="210">1</text>
+          <circle cx="150" cy="166" r="13" fill="var(--blue)"/><text x="150" y="170">2</text>
+          <circle cx="236" cy="198" r="13" fill="var(--blue)"/><text x="236" y="202">3</text>
+          <circle cx="198" cy="104" r="13" fill="var(--blue)"/><text x="198" y="108">4</text>
+          <circle cx="280" cy="70" r="13" fill="var(--blue)"/><text x="280" y="74">5</text>
+        </g>
+        <text x="300" y="250" fill="var(--soft)" font-size="11" text-anchor="middle">24 km de bajada</text>
+      </svg>
+    </div>
+    <ol class="stops">
+      <li><b class="n" style="background:var(--ink)">B</b><div>El Bolsón<span>Marzo de 2026 · el punto de partida</span></div></li>
+      <li><b class="n" style="background:var(--blue)">1</b><div>Refugio La Playita<span>El primer refugio</span></div></li>
+      <li><b class="n" style="background:var(--blue)">2</b><div>Refugio Retamal<span>Fuimos, volvimos y volvimos a pasar</span></div></li>
+      <li><b class="n" style="background:var(--blue)">3</b><div>Casa de Campo<span>Ida y vuelta desde Retamal</span></div></li>
+      <li><b class="n" style="background:var(--blue)">4</b><div>Refugio Los Manios<span>Camino a los laguitos</span></div></li>
+      <li><b class="n" style="background:var(--blue)">5</b><div>Los Laguitos<span>El punto más alto, y después 24 km de bajada</span></div></li>
+      <li><b class="n">✦</b><div>Bariloche<span>El cierre del viaje</span></div></li>
+    </ol>
+    <p class="mapnote">Recorrido ilustrado, no está a escala.</p>
+  </div>
+</section>
+
+<section class="band" id="top10">
+  <h2 class="sect-title">Nuestro top 10</h2>
+  <p class="lead">Tu turno, Mati: escribí los 10 momentos que más te gustaron de este año. Los míos se revelan cuando termines.</p>
+  <div class="turn" id="turn">
+    <ol id="mine"></ol>
+    <div class="row">
+      <button class="btn" id="reveal">Revelar el top de Sofi</button>
+      <button class="ghost" id="demo">Vista previa: completar con ejemplo</button>
+      <span id="topmsg" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="duo" id="duo" hidden>
+    <div class="col m"><h3>El top de Mati</h3><ol id="hisList"></ol></div>
+    <div class="col s"><h3>El top de Sofi</h3><ol id="herList"></ol><p class="note">Lista de muestra, a reemplazar por la de Sofi.</p></div>
+    <div class="row"><button class="ghost" id="edit">Editar mi lista</button></div>
+  </div>
+</section>
+
+<style>
+.skybtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;margin:0 0 16px;border:0;border-radius:999px;background:#0a0d24;color:#f4e3b5;font-weight:700;box-shadow:0 0 0 1px #2b3170,0 8px 24px rgb(10 13 36 / .35)}
+.skybtn span{color:#ffd66e}
+#sky{position:fixed;inset:0;z-index:70;background:#05061a;color:#f3eee6;display:none;overflow:hidden}
+#sky.open{display:block}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.bars{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:4px;z-index:3}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgb(255 255 255 / .25)}
+.bars i.on{background:#fff}
+#skyClose{position:absolute;top:24px;right:12px;z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255 / .12);color:#fff;font-size:22px}
+.slides{position:absolute;inset:0;z-index:2}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:80px 26px 90px;text-align:center}
+.slide.on{display:flex;animation:fade .5s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.slide h2{font:600 clamp(28px,7.5vw,40px)/1.1 Fraunces,serif;max-width:520px;margin:0;text-wrap:balance}
+.slide p{max-width:460px;margin:0;font-size:17px;line-height:1.55;color:#d9d3e8}
+.slide .k{font-family:Caveat,cursive;font-size:26px;color:#ffd66e}
+.slide svg{width:min(78vw,420px);height:auto;overflow:visible}
+.slide .big{font:600 clamp(80px,26vw,130px)/1 Fraunces,serif;color:#ffd66e}
+.skynav{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:14px;z-index:4}
+.skynav button{width:48px;height:48px;border-radius:50%;border:1px solid rgb(255 255 255 / .3);background:rgb(255 255 255 / .08);color:#fff;font-size:20px}
+.tapzone{position:absolute;top:70px;bottom:80px;width:35%;z-index:3;background:transparent;border:0}
+.tapzone.l{left:0}.tapzone.r{right:0}
+.sun{position:absolute;left:50%;bottom:-62vw;width:120vw;height:120vw;max-width:900px;max-height:900px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 45% 30%,#fff 0,#ffe7b0 18%,#f3a640 45%,#e0601e 80%);box-shadow:0 0 120px 30px rgb(255 160 60 / .35);z-index:1;display:none}
+.sun.on{display:block}
+.src{font-size:12px!important;color:#8f8aa8!important}
+</style>
+<div id="sky" role="dialog" aria-modal="true" aria-label="El cielo de la noche en que nos conocimos">
+  <canvas id="stars"></canvas>
+  <div class="bars" id="bars"></div>
+  <button id="skyClose" aria-label="Cerrar">×</button>
+  <div class="sun" id="sun"></div>
+  <div class="slides" id="slides">
+    <section class="slide">
+      <div class="k">Sábado 12 de abril de 2025 · 3 a. m.</div>
+      <h2>¿Cómo estaba el cielo la noche que nos conocimos?</h2>
+      <p>Costanera Norte, Buenos Aires. Mientras abajo empezaba todo, arriba pasaba esto.</p>
+    </section>
+    <section class="slide">
+      <h2>El cielo sobre nosotros</h2>
+      <svg id="chart" viewBox="0 0 400 400" role="img" aria-label="Mapa del cielo de Buenos Aires el 12 de abril de 2025 a las 3 de la mañana"></svg>
+      <p>Así se veía todo el cielo mirando hacia arriba, con el sur arriba del círculo.</p>
+    </section>
+    <section class="slide">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><radialGradient id="mg" cx="45%" cy="40%"><stop offset="0" stop-color="#fffaf2"/><stop offset=".7" stop-color="#f3dccd"/><stop offset="1" stop-color="#d9b7ae"/></radialGradient>
+        <radialGradient id="glow"><stop offset=".5" stop-color="#ffc9c9" stop-opacity=".45"/><stop offset="1" stop-color="#ffc9c9" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="100" cy="100" r="98" fill="url(#glow)"/>
+        <circle cx="100" cy="100" r="62" fill="url(#mg)"/>
+        <g fill="#cfae9f" opacity=".55"><circle cx="82" cy="80" r="11"/><circle cx="118" cy="92" r="8"/><circle cx="95" cy="122" r="13"/><circle cx="126" cy="122" r="5"/><circle cx="74" cy="108" r="5"/></g>
+        <path d="M156 62a62 62 0 0 1 0 76a70 62 0 0 0 0-76z" fill="#05061a" opacity=".55" transform="translate(-6 0)"/>
+      </svg>
+      <div class="k">Luna Rosa</div>
+      <h2>La Luna estaba iluminada al 99 %</h2>
+      <p>Era la Luna Rosa de abril. Le faltaban apenas 18 horas para estar llena: se completó ese mismo sábado, a las 21:22.</p>
+    </section>
+    <section class="slide">
+      <svg id="virgo" viewBox="0 0 300 260" aria-hidden="true"></svg>
+      <div class="k">En Virgo</div>
+      <h2>Abajo se conocían dos Virgo. Arriba, la Luna estaba en Virgo.</h2>
+      <p>Brillaba en la constelación de Virgo, a pocos grados de Spica, su estrella más brillante. Ese mismo sábado a la noche, la Luna pasó justo por delante de ella.</p>
+    </section>
+    <section class="slide">
+      <div class="big">406.000</div>
+      <div class="k">kilómetros</div>
+      <h2>Era la luna llena más chica de todo 2025</h2>
+      <p>Una microluna: la Luna estaba en el punto más lejano de su órbita. Hasta ella estaba lejos esa noche, y aun así nosotros nos encontramos.</p>
+    </section>
+    <section class="slide">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g stroke="#ffd66e" stroke-width="1.5" opacity=".6"><line x1="100" y1="30" x2="104" y2="170"/><line x1="52" y1="96" x2="148" y2="86"/></g>
+        <g fill="#fff"><circle cx="104" cy="170" r="7"/><circle cx="100" cy="30" r="5.5"/><circle cx="148" cy="86" r="6"/><circle cx="52" cy="96" r="4"/><circle cx="124" cy="128" r="2"/></g>
+      </svg>
+      <div class="k">Cruz del Sur</div>
+      <h2>La Cruz del Sur, alta hacia el sur</h2>
+      <p>A la mitad del cielo, con Alfa Centauri más arriba todavía. Y casi sobre nuestras cabezas, Escorpio con Antares, su corazón rojo.</p>
+    </section>
+    <section class="slide">
+      <svg viewBox="0 0 300 160" aria-hidden="true">
+        <defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="mw" x1="0" x2="1"><stop offset="0" stop-color="#7d6bd6" stop-opacity="0"/><stop offset=".5" stop-color="#f4e3ff"/><stop offset="1" stop-color="#7d6bd6" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 130C80 100 140 60 300 20" stroke="url(#mw)" stroke-width="46" fill="none" filter="url(#bl)" opacity=".75"/>
+        <ellipse cx="150" cy="78" rx="34" ry="16" fill="#fff4d6" filter="url(#bl)" opacity=".9" transform="rotate(-20 150 78)"/>
+      </svg>
+      <div class="k">Vía Láctea</div>
+      <h2>Por el este subía el corazón de la galaxia</h2>
+      <p>El centro de la Vía Láctea, en Sagitario, ya estaba alto sobre el río. Lejos de las luces se veía como una nube de luz cruzando el cielo.</p>
+    </section>
+    <section class="slide" data-sun>
+      <div class="k">Desde esa noche</div>
+      <h2>la Luna se llenó <span id="moons">21</span> veces</h2>
+      <p>Y nosotros seguimos girando juntos.</p>
+      <p class="src">Posiciones calculadas para Buenos Aires el 12/04/2025 a las 3:00. Datos de la Luna llena de abril de 2025 según calendarios astronómicos.</p>
+    </section>
+  </div>
+  <button class="tapzone l" id="tapL" aria-label="Anterior"></button>
+  <button class="tapzone r" id="tapR" aria-label="Siguiente"></button>
+  <div class="skynav"><button id="sPrev" aria-label="Anterior">←</button><button id="sNext" aria-label="Siguiente">→</button></div>
+</div>
+
+<footer class="band">Continuará: los 12 meses, uno por poema.</footer>
+
+<script>
+{
+const notes=[
+["2025-11-15","tengo pánico de verte porque sé todo lo que me podes generar, pero no puedo negar lo contenta que estoy de animarme y que me animes a hacerlo.","key"],
+["2025-11-16","hoy te vi y me explotaste el corazón de felicidad, paz y amor."],
+["2025-11-17","sentí que te amaba desde la primera vez que te miré a los ojos y el día que se nos dio vernos lo confirme."],
+["2025-11-18","hoy tengo una mezcla de pensamientos. Hoy para mi es muy difícil apostar por amor, pero a su vez no quisiera dejarte ir."],
+["2025-11-19","me acabo de acostar, pienso en vos y todo lo que se me viene a la cabeza es lindo. Pienso también a en lo contenta que estoy de animarme a conocerte."],
+["2025-11-20","amo descubrir cada día esa forma de ser tan linda que tenes porque con ella haces que algo tan simple se vuelva especial, cómo parar dos segundos lo que estamos haciendo para irte a la cocina a HACERME UNA ROSA DE PAPEL."],
+["2025-11-21","tengo dos caminos, salir corriendo o seguir caminando y ver que tan lindo es ese camino. El primer camino no me cierra porque seguro después de una semana estoy con un nudo en la garganta porque estoy haciendo algo en contra de mi voluntad y el segundo me dice que siga, que es por acá."],
+["2025-11-22","hoy te vi. Pensé que había bajado la espuma después de una semana sin vernos, pero me equivoqué. Cuando bajé me estabas esperando ahí, tan lindo del lado del frente de mi casa. Cruzaste, me miraste, me besaste, me abrazaste y se me paró la vida por un segundito. Pasamos unas horas hermosas juntos y con cada charla, con cada mimo, con cada sonrisa, con cada mirada, con cada beso y con cada abrazo re confirme lo que siento por vos, que te amo.","key"],
+["2025-11-23","hoy nos besamos el alma con todas nuestras conversaciones. Vos con tus amigos, yo con mis amigas y aún así conectados y disfrutándonos."],
+["2025-11-24","hoy nos dijimos te quiero por primera vez, pero los dos sabemos que no fue la primera vez. Nos lo dijimos sin decir nada infinidad de veces, incluso cuando nos vimos por primera vez, como te escribí hace unos días.","key"],
+["2025-11-25","Cuarta cita, te miro a los ojos y me derrito de amor. No se como me va a entrar tanto amor en mi cuerpo, pero haremos que entre porque es de mis cosas preferidas en la vida y vos elevaste aún más esa preferencia con tu amor. Me regalaste una cajita llena de vales, amo todo lo que haces por mi y tu manera de demostrar tu amor."],
+["2025-11-26","sueño con tener a mi lado a una persona que me de ganas de vivir la vida. Te cuento algo? Hoy me levante con tu alegría, te miro a vos y encuentro todo eso que buscaba. No necesito nada mas."],
+["2025-11-27","Logras que todo sea más liviano al lado tuyo. Haces que cada segundo con vos sea perfecto."],
+["2025-11-29","hoy te dije que te amaba, no aguanté.","key"],
+["2025-11-30","hoy tengo que decirte gracias por quedarte, aún cuando todavía estoy aprendiendo a sentirme a salvo en una relación."],
+["2025-12-07","hoy no te pude ver, pero te escuché. Escucharte me hizo desear más verte. Es increíble como hasta con tu voz me sigo enamorando."],
+["2025-12-08","no aguanto las ganas de verte."],
+["2025-12-09","Siempre soñé y me imaginé al lado de una persona que me llene del amor que se que merezco, pero vos superas todo."],
+["2025-12-10","cuando pienso que ya no podes ser mejor de lo que ya sos, venis y me sorprendes con una acción hermosa."],
+["2025-12-11","admiro tanto tu forma de ser."],
+["2025-12-12","haces que quiera darle la espalda a todos mis miedos."],
+["2025-12-13","te miro y me pregunto que fue lo que hice tan bien en esta vida para que me regale una sonrisa como la tuya."],
+["2025-12-14","hoy me abrazaste los sentimientos como nunca nadie antes lo había hecho. Agarras todos mis miedos, te los apropias y me transmitis calma."],
+["2025-12-15","arranco una vez más la semana con tu sonrisa, con tus ganas, con tu humor tan dulce, y con mis pocas ganas de alejarme de vos. Siento que voy a contar los días para volverte a ver"],
+["2025-12-21","hoy me puse a pensar y jamás en mi vida le dije a alguien que lo amaba a DOS SEMANAS de salir, me fijé y realmente fue dos sábados desp del primero, a veces pienso que es una locura, pero no me puedo retractar porque es la verdad.","key"],
+["2025-12-24","estuviste todo el día conmigo, haciéndome compañía mientras trabajaba, Te miraba en los momentos libres y te veía lleno de esa tranquilidad que te caracteriza dibujando. Gracias por compartir esa calma conmigo."],
+["2025-12-25","me regalaste a pan dulce, pienso dormir con el para sentirte cerca siempre. También me regalaste el dibujito que me hiciste creer que habías tirado. Sos increíble."],
+["2025-12-31","no aguanto más estos nervios, primer salida juntos y conociendo una gran parte de tu mundo: tus amigos. Que lindo se siente que me hagas parte."],
+["2026-01-01","nos pusimos de novios en una canchita, te juro que no aguantaba más","goal"],
+["2026-01-10","conocí a tu increíble familia, me quiero quedar a vivir acá"]
+];
+const byDate=Object.fromEntries(notes.map((n,i)=>[n[0],i]));
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const pad=n=>String(n).padStart(2,"0");
+
+const months=[[2025,10],[2025,11],[2026,0]];
+document.getElementById("months").innerHTML=months.map(([y,m])=>{
+  const first=(new Date(y,m,1).getDay()+6)%7, len=new Date(y,m+1,0).getDate();
+  let cells="LMMJVSD".split("").map(d=>`<div class="wd">${d}</div>`).join("")+"<div></div>".repeat(first);
+  for(let d=1;d<=len;d++){
+    const key=`${y}-${pad(m+1)}-${pad(d)}`, i=byDate[key];
+    cells+= i===undefined?`<div class="day">${d}</div>`
+      :`<button class="day on ${notes[i][2]||""}" data-i="${i}" aria-label="${d} de ${MESES[m]}">${d}</button>`;
+  }
+  return `<div class="month"><h3>${MESES[m][0].toUpperCase()+MESES[m].slice(1)} ${y}</h3><div class="grid">${cells}</div></div>`;
+}).join("");
+
+const sheet=document.getElementById("sheet");
+let cur=0;
+function show(i){
+  cur=i;const [k,t]=notes[i];const [y,m,d]=k.split("-").map(Number);const dt=new Date(y,m-1,d);
+  document.getElementById("pd").textContent=`${DIAS[dt.getDay()]} ${d} de ${MESES[m-1]} de ${y}`;
+  document.getElementById("pt").textContent=t;
+  document.getElementById("prev").disabled=i===0;
+  document.getElementById("next").disabled=i===notes.length-1;
+  sheet.classList.add("open");
+}
+document.getElementById("months").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)show(+b.dataset.i)});
+document.getElementById("prev").onclick=()=>show(cur-1);
+document.getElementById("next").onclick=()=>show(cur+1);
+const close=()=>sheet.classList.remove("open");
+document.getElementById("close").onclick=close;
+sheet.addEventListener("click",e=>{if(e.target===sheet)close()});
+document.addEventListener("keydown",e=>{
+  if(!sheet.classList.contains("open"))return;
+  if(e.key==="Escape")close();
+  if(e.key==="ArrowLeft"&&cur>0)show(cur-1);
+  if(e.key==="ArrowRight"&&cur<notes.length-1)show(cur+1);
+});
+
+function diff(from,now){
+  let y=now.getFullYear()-from.getFullYear(),m=now.getMonth()-from.getMonth(),d=now.getDate()-from.getDate();
+  let rest=(now-from)%86400000;
+  if(now.getHours()*3600+now.getMinutes()*60+now.getSeconds()<from.getHours()*3600+from.getMinutes()*60+from.getSeconds())d--;
+  if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  const s=Math.floor(rest/1000);
+  return [[y,y===1?"año":"años"],[m,m===1?"mes":"meses"],[d,d===1?"día":"días"],[pad(Math.floor(s/3600)),"horas"],[pad(Math.floor(s/60)%60),"min"],[pad(s%60),"seg"]];
+}
+const counters=[...document.querySelectorAll("[data-since]")];
+function tick(){
+  const now=new Date();
+  for(const c of counters){
+    const parts=diff(new Date(c.dataset.since),now);
+    c.innerHTML=parts.filter((p,i)=>i>0||p[0]>0).map(([v,l])=>`<div class="unit"><b>${v}</b><span>${l}</span></div>`).join("");
+  }
+}
+tick();setInterval(tick,1000);
+
+const up=document.getElementById("up");
+addEventListener("scroll",()=>up.classList.toggle("show",scrollY>600),{passive:true});
+up.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+const wr=document.getElementById("wr");
+const step=d=>wr.scrollBy({left:d*wr.firstElementChild.offsetWidth,behavior:"smooth"});
+document.getElementById("wprev").onclick=()=>step(-1);
+document.getElementById("wnext").onclick=()=>step(1);
+const fmt=n=>n.toLocaleString("es-AR");
+const countObs=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;
+  const el=e.target,n=+el.dataset.n,t0=performance.now(),dur=Math.min(1600,n*350);
+  const run=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=fmt(Math.round(n*(1-(1-p)**3)));if(p<1)requestAnimationFrame(run)};
+  requestAnimationFrame(run);countObs.unobserve(el)}},{threshold:.6});
+document.querySelectorAll(".big[data-n]").forEach(el=>countObs.observe(el));
+
+const tabs=[...document.querySelectorAll(".tabs button[data-p]")];
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(b=>{const on=b===t;b.setAttribute("aria-selected",on);document.getElementById(b.dataset.p).hidden=!on})});
+
+const herTop=["El 1 de enero: el golazo","El viaje al sur","Cattaneo","La cancha de Boca","Las fiestas juntos","Nuestra primera cita","Conocer a tu familia","Brasil"];
+const mine=document.getElementById("mine"),duo=document.getElementById("duo"),turn=document.getElementById("turn");
+mine.innerHTML=Array.from({length:10},(_,i)=>`<li><input aria-label="Momento ${i+1}" placeholder="Momento ${i+1}"></li>`).join("");
+const inputs=[...mine.querySelectorAll("input")];
+const fill=(ol,arr)=>{ol.replaceChildren(...arr.map(t=>{const li=document.createElement("li");li.textContent=t;return li}))};
+function showDuo(his){
+  fill(document.getElementById("hisList"),his);fill(document.getElementById("herList"),herTop);
+  turn.hidden=true;duo.hidden=false;
+}
+try{const saved=JSON.parse(localStorage.getItem("top10")||"null");if(saved){saved.forEach((v,i)=>inputs[i].value=v);showDuo(saved)}}catch(e){}
+document.getElementById("reveal").onclick=()=>{
+  const vals=inputs.map(i=>i.value.trim());const missing=vals.filter(v=>!v).length;
+  if(missing){document.getElementById("topmsg").textContent=`Te ${missing===1?"falta 1 momento":"faltan "+missing+" momentos"}.`;return}
+  try{localStorage.setItem("top10",JSON.stringify(vals))}catch(e){}
+  showDuo(vals);
+};
+document.getElementById("demo").onclick=()=>inputs.forEach((i,n)=>{if(!i.value)i.value=`Momento de ejemplo ${n+1}`});
+document.getElementById("edit").onclick=()=>{duo.hidden=true;turn.hidden=false};
+
+/* ---- El cielo del 12/4/2025, 3:00 (06:00 UTC), Costanera Norte ---- */
+const LST=15.48676*15, LAT=-34.57, R=Math.PI/180;
+function altaz(ra,dec){
+  const ha=(LST-ra)*R,d=dec*R,la=LAT*R;
+  const alt=Math.asin(Math.sin(d)*Math.sin(la)+Math.cos(d)*Math.cos(la)*Math.cos(ha));
+  const az=Math.atan2(-Math.sin(ha)*Math.cos(d),Math.cos(la)*Math.sin(d)-Math.sin(la)*Math.cos(d)*Math.cos(ha));
+  return [alt/R,((az/R)+360)%360];
+}
+/* [nombre, AR en horas, Dec, magnitud] */
+const STARS={
+acrux:[12.443,-63.099,.8],mimosa:[12.795,-59.689,1.3],gacrux:[12.519,-57.113,1.6],dcru:[12.252,-58.749,2.8],
+acen:[14.660,-60.834,-.3],bcen:[14.064,-60.373,.6],menkent:[14.111,-36.370,2.1],ecen:[13.665,-53.466,2.3],
+antares:[16.490,-26.432,1.1],acrab:[16.091,-19.805,2.6],dschubba:[16.006,-22.622,2.3],pisco:[15.981,-26.114,2.9],sigsco:[16.353,-25.593,2.9],tausco:[16.598,-28.216,2.8],epssco:[16.836,-34.293,2.3],musco:[16.864,-38.047,3],zetsco:[16.910,-42.362,3.6],etasco:[17.202,-43.239,3.3],sargas:[17.622,-42.998,1.9],iotsco:[17.793,-40.127,3],kapsco:[17.708,-39.030,2.4],shaula:[17.560,-37.104,1.6],
+spica:[13.420,-11.161,1],porrima:[12.694,-1.449,2.7],vindem:[13.036,10.959,2.8],delvir:[12.927,3.397,3.4],zetvir:[13.578,-.596,3.4],betvir:[11.845,1.765,3.6],etavir:[12.332,-.667,3.9],
+zuben:[14.848,-16.042,2.8],zubens:[15.283,-9.383,2.6],siglib:[15.068,-25.282,3.3],
+gamcrv:[12.263,-17.542,2.6],betcrv:[12.573,-23.397,2.7],delcrv:[12.498,-16.515,3],epscrv:[12.169,-22.620,3],
+kaus:[18.403,-34.385,1.9],nunki:[18.921,-26.297,2.1],delsgr:[18.350,-29.828,2.7],lamsgr:[18.466,-25.421,2.8],phisgr:[18.761,-26.991,3.2],tausgr:[19.115,-27.670,3.3],zetsgr:[19.043,-29.880,2.6],gamsgr:[18.097,-30.424,3],
+arcturus:[14.261,19.182,0],canopus:[6.399,-52.696,-.7],vega:[18.616,38.784,0],altair:[19.846,8.868,.8],regulus:[10.140,11.967,1.4],alphard:[9.460,-8.659,2],
+atria:[16.811,-69.028,1.9],peacock:[20.427,-56.735,1.9],avior:[8.375,-59.510,1.9],miaplac:[9.220,-69.717,1.7],delvel:[8.745,-54.709,2],suhail:[9.133,-43.433,2.2],achernar:[1.629,-57.237,.5],fomalhaut:[22.961,-29.622,1.2],alnair:[22.137,-46.961,1.7],denebola:[11.818,14.572,2.1],rasalhague:[17.582,12.560,2.1],sabik:[17.173,-15.725,2.4],
+};
+const LINES=[["acrux","gacrux"],["mimosa","dcru"],["acen","bcen"],
+["acrab","dschubba"],["dschubba","pisco"],["dschubba","sigsco"],["sigsco","antares"],["antares","tausco"],["tausco","epssco"],["epssco","musco"],["musco","zetsco"],["zetsco","etasco"],["etasco","sargas"],["sargas","iotsco"],["iotsco","kapsco"],["kapsco","shaula"],
+["betvir","etavir"],["etavir","porrima"],["porrima","delvir"],["delvir","vindem"],["porrima","spica"],["delvir","zetvir"],["zetvir","spica"],
+["zuben","zubens"],["zuben","siglib"],["gamcrv","delcrv"],["delcrv","betcrv"],["betcrv","epscrv"],["epscrv","gamcrv"],
+["gamsgr","delsgr"],["delsgr","kaus"],["kaus","zetsgr"],["zetsgr","phisgr"],["phisgr","delsgr"],["delsgr","lamsgr"],["lamsgr","phisgr"],["phisgr","nunki"],["nunki","tausgr"],["tausgr","zetsgr"]];
+const MOON=[192.53/15,-7.03];
+function proj(ra,dec,cx,cy,r){const [alt,az]=altaz(ra*15,dec);const k=r*(90-alt)/90;return {x:cx+k*Math.sin(az*R),y:cy+k*Math.cos(az*R),alt}}
+function galPlane(){ /* plano galáctico (b=0) en coordenadas ecuatoriales */
+  const aG=192.85948*R,dG=27.12825*R,lN=122.93192*R,pts=[];
+  for(let l=0;l<=360;l+=4){const L=l*R;const sd=Math.cos(dG)*Math.cos(lN-L);
+    const ra=aG+Math.atan2(Math.sin(lN-L),-Math.sin(dG)*Math.cos(lN-L));pts.push([((ra/R+360)%360)/15,Math.asin(sd)/R])}
+  return pts;
+}
+(function drawChart(){
+  const cx=200,cy=200,r=180,svg=document.getElementById("chart");
+  let h=`<defs><filter id="mwb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter><clipPath id="dome"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs>`;
+  h+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b0f33" stroke="#3a3f80" stroke-width="1.5"/>`;
+  let seg=[],segs=[];for(const [ra,dec] of galPlane()){const p=proj(ra,dec,cx,cy,r);if(p.alt>-2){seg.push(p)}else if(seg.length){segs.push(seg);seg=[]}}if(seg.length)segs.push(seg);
+  h+=`<g clip-path="url(#dome)">`+segs.map(s=>`<polyline points="${s.map(p=>p.x.toFixed(1)+","+p.y.toFixed(1)).join(" ")}" fill="none" stroke="#b9a8ff" stroke-width="42" stroke-linecap="round" opacity=".22" filter="url(#mwb)"/>`).join("")+`</g>`;
+  h+=LINES.map(([a,b])=>{const p=proj(STARS[a][0],STARS[a][1],cx,cy,r),q=proj(STARS[b][0],STARS[b][1],cx,cy,r);return p.alt>0&&q.alt>0?`<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}" stroke="#ffd66e" stroke-width=".8" opacity=".55"/>`:""}).join("");
+  h+=Object.values(STARS).map(([ra,dec,m])=>{const p=proj(ra,dec,cx,cy,r);return p.alt>0?`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${Math.max(1,3.4-m*.75).toFixed(2)}" fill="#fff"/>`:""}).join("");
+  const m=proj(...MOON,cx,cy,r);
+  h+=`<circle cx="${m.x}" cy="${m.y}" r="16" fill="#ffd9d9" opacity=".25"/><circle cx="${m.x}" cy="${m.y}" r="8" fill="#fff6ef"/>`;
+  const lab=(t,x,y,a="middle")=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" fill="#f4e3b5" font-size="17" font-family="Nunito Sans,sans-serif" font-weight="700">${t}</text>`;
+  const S=id=>proj(STARS[id][0],STARS[id][1],cx,cy,r);const cr=S("gacrux"),an=S("antares"),sp=S("spica");
+  h+=lab("Luna",m.x,m.y-16)+lab("Cruz del Sur",cr.x,cr.y-16)+lab("Escorpio",an.x,an.y-16)+lab("Virgo",sp.x,sp.y+26);
+  const card=[["S",cx,cy-r-8],["N",cx,cy+r+18],["E",cx+r+12,cy+4],["O",cx-r-12,cy+4]];
+  h+=card.map(([t,x,y])=>`<text x="${x}" y="${y}" text-anchor="middle" fill="#8f8aa8" font-size="17" font-weight="700" font-family="Nunito Sans,sans-serif">${t}</text>`).join("");
+  svg.innerHTML=h;
+})();
+(function drawVirgo(){
+  const ids=["betvir","etavir","porrima","delvir","vindem","zetvir","spica"],pts={};
+  const ras=ids.map(i=>STARS[i][0]).concat(MOON[0]),decs=ids.map(i=>STARS[i][1]).concat(MOON[1]);
+  const rmin=Math.min(...ras),rmax=Math.max(...ras),dmin=Math.min(...decs),dmax=Math.max(...decs);
+  const P=(ra,dec)=>({x:270-(ra-rmin)/(rmax-rmin)*240,y:25+(dmax-dec)/(dmax-dmin)*210});
+  ids.forEach(i=>pts[i]=P(STARS[i][0],STARS[i][1]));
+  const m=P(...MOON);
+  let h=LINES.filter(([a,b])=>pts[a]&&pts[b]).map(([a,b])=>`<line x1="${pts[a].x}" y1="${pts[a].y}" x2="${pts[b].x}" y2="${pts[b].y}" stroke="#ffd66e" stroke-width="1.5" opacity=".6"/>`).join("");
+  h+=ids.map(i=>`<circle cx="${pts[i].x}" cy="${pts[i].y}" r="${i==="spica"?6:3.2}" fill="#fff"/>`).join("");
+  h+=`<circle cx="${m.x}" cy="${m.y}" r="30" fill="#ffd9d9" opacity=".18"/><circle cx="${m.x}" cy="${m.y}" r="15" fill="#fff6ef"/>`;
+  h+=`<text x="${pts.spica.x}" y="${pts.spica.y+24}" text-anchor="middle" fill="#f4e3b5" font-size="14" font-weight="700" font-family="Nunito Sans,sans-serif">Spica</text>`;
+  h+=`<text x="${m.x}" y="${m.y+36}" text-anchor="middle" fill="#f4e3b5" font-size="14" font-weight="700" font-family="Nunito Sans,sans-serif">Luna</text>`;
+  document.getElementById("virgo").innerHTML=h;
+})();
+const firstFull=Date.UTC(2025,3,13,0,22),syn=29.530589*864e5;
+document.getElementById("moons").textContent=Math.floor((Date.now()-firstFull)/syn)+1;
+
+const sky=document.getElementById("sky"),slides=[...document.querySelectorAll("#slides .slide")],bars=document.getElementById("bars"),sun=document.getElementById("sun");
+bars.innerHTML=slides.map(()=>"<i></i>").join("");
+let si=0,raf=null;
+function go(i){
+  if(i<0)return; if(i>=slides.length){closeSky();return}
+  si=i;slides.forEach((s,k)=>s.classList.toggle("on",k===i));
+  [...bars.children].forEach((b,k)=>b.classList.toggle("on",k<=i));
+  sun.classList.toggle("on","sun" in slides[i].dataset);
+}
+const cv=document.getElementById("stars"),cx2=cv.getContext("2d");let dots=[];
+function sizeStars(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;
+  dots=Array.from({length:Math.round(innerWidth*innerHeight/2600)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*1.2+.3)*devicePixelRatio,p:Math.random()*6}))}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function twinkle(t){cx2.clearRect(0,0,cv.width,cv.height);
+  for(const d of dots){cx2.globalAlpha=still?.8:.45+.45*Math.sin(t/900+d.p);cx2.beginPath();cx2.arc(d.x,d.y,d.r,0,7);cx2.fillStyle="#fff";cx2.fill()}
+  if(!still)raf=requestAnimationFrame(twinkle)}
+function openSky(){sky.classList.add("open");document.body.style.overflow="hidden";sizeStars();twinkle(0);go(0)}
+function closeSky(){sky.classList.remove("open");document.body.style.overflow="";cancelAnimationFrame(raf)}
+document.getElementById("openSky").onclick=openSky;
+document.getElementById("skyClose").onclick=closeSky;
+document.getElementById("sNext").onclick=document.getElementById("tapR").onclick=()=>go(si+1);
+document.getElementById("sPrev").onclick=document.getElementById("tapL").onclick=()=>go(si-1);
+addEventListener("resize",()=>{if(sky.classList.contains("open"))sizeStars()});
+document.addEventListener("keydown",e=>{if(!sky.classList.contains("open"))return;
+  if(e.key==="Escape")closeSky();if(e.key==="ArrowRight")go(si+1);if(e.key==="ArrowLeft")go(si-1)});
+
+const lock=document.getElementById("lock"),hint=document.getElementById("hint");
+let tries=0;
+try{if(localStorage.getItem("golazo")==="1")lock.classList.add("gone")}catch(e){}
+document.getElementById("lockform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=document.getElementById("answer").value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  if(v.includes("golazo")){
+    try{localStorage.setItem("golazo","1")}catch(e){}
+    lock.classList.add("gone");confetti();
+  }else{
+    tries++;const f=lock.querySelector("form");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");
+    hint.textContent=tries>=2?"Pista: 1 de enero, en una cancha. Empieza con G.":"Casi... probá de nuevo";
+  }
+});
+function confetti(){
+  const box=document.getElementById("confetti"),cols=["#0b3f8c","#e6b84a","#0b3f8c","#f3c43a","#ffffff"];
+  box.innerHTML=Array.from({length:80},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*1.5}s"></i>`).join("");
+  setTimeout(()=>box.innerHTML="",4000);
+}
+}
+</script>
+</body>
+</html>
