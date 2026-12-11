@@ -8,7 +8,7 @@ No necesita instalar nada. Para verla, abrí `index.html` con doble clic y se ab
 
 | Archivo | Qué tiene | ¿Cuándo lo toco? |
 |---|---|---|
-| `datos.js` | Los contadores, los días del diario y mi top 10 | Para cambiar o agregar contenido. Es el que más vas a usar. |
+| `datos.js` | Los contadores, los días del diario, los poemas de cada mes y mi top 10 | Para cambiar o agregar contenido. Es el que más vas a usar. |
 | `index.html` | Los textos fijos: la historia, las tarjetas del Wrapped, los lugares, el cielo | Para cambiar un texto o sumar una tarjeta |
 | `estilos.css` | Cómo se ve: colores, tipografías, tamaños | Para cambiar el diseño |
 | `script.js` | La lógica: contadores, calendario, mapa del cielo, top 10 | Casi nunca |
@@ -40,6 +40,8 @@ Con el diario pasa lo mismo: `script.js` recorre `DATOS.diario` y arma el calend
 
 **Cambiar la hora de un contador** (`datos.js`, en `contadores`): `"2025-04-12T03:00:00-03:00"` es el 12/4/2025 a las 3:00, hora de Argentina.
 
+**Agregar un poema** (`datos.js`, dentro de `meses: [ … ]`): copiá un bloque `{ mes: …, … },` completo y cambiá el número de mes, el título y el poema. El poema va entre comillas invertidas `` ` `` (backticks), que permiten escribir varias líneas: los saltos de línea se respetan tal cual. Para que el sobre pida una pregunta antes de abrirse, completá `pregunta` y `respuesta`.
+
 **Cambiar mi top 10** (`datos.js`, en `topSofi`): un momento por línea, entre comillas, en orden.
 
 **Agregar una tarjeta al Wrapped** (`index.html`, dentro de `id="wrapped"`): copiá un bloque `<div class="card c1">…</div>` completo y pegalo donde quieras.
@@ -61,7 +63,7 @@ Casi siempre es una coma o unas comillas en `datos.js`. Abrí la página, apret�
 
 ## Pendientes
 
-- Los 12 meses: poemas, preguntas, fotos y canciones.
+- Los 12 meses: faltan los poemas de enero a agosto, y las preguntas, fotos y canciones de cada mes.
 - Recetario de comidas.
 - Más tarjetas del Wrapped: fiestas, flores, fotos.
 - Vales y cierre.

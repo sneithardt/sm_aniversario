@@ -103,6 +103,50 @@ document.getElementById("reveal").onclick=()=>{
 document.getElementById("demo").onclick=()=>inputs.forEach((i,n)=>{if(!i.value)i.value=`Momento de ejemplo ${n+1}`});
 document.getElementById("edit").onclick=()=>{duo.hidden=true;turn.hidden=false};
 
+/* ---- Los 12 meses ---- */
+const NOMBRES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const sobres=document.getElementById("sobres"),carta=document.getElementById("carta");
+const simple=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+const porMes=Object.fromEntries(DATOS.meses.map(m=>[m.mes,m]));
+sobres.innerHTML=NOMBRES.map((n,i)=>{
+  const m=porMes[i+1];
+  return m?`<button class="sobre" data-mes="${i+1}"><span class="sello">${[...m.titulo].pop()}</span><span class="nom">${n}</span></button>`
+          :`<button class="sobre" disabled><span class="sello">pronto</span><span class="nom">${n}</span></button>`;
+}).join("");
+let mesAbierto=null;
+function mostrarPoema(m){
+  document.getElementById("cartaPreg").hidden=true;
+  document.getElementById("cartaCuerpo").hidden=false;
+  const foto=document.getElementById("cartaFoto");foto.hidden=!m.foto;if(m.foto)foto.src=m.foto;
+  document.getElementById("cartaPoema").textContent=m.poema;
+  const c=document.getElementById("cartaCancion");c.hidden=!m.cancion;if(m.cancion)c.href=m.cancion;
+}
+function abrirMes(n){
+  const m=porMes[n];mesAbierto=m;
+  document.getElementById("cartaTit").textContent=m.titulo;
+  document.getElementById("pregPista").textContent="";
+  document.getElementById("pregInput").value="";
+  let abierto=false;try{abierto=localStorage.getItem("mes"+n)==="1"}catch(e){}
+  if(m.pregunta&&!abierto){
+    document.getElementById("cartaCuerpo").hidden=true;
+    document.getElementById("cartaPreg").hidden=false;
+    document.getElementById("pregTxt").textContent=m.pregunta;
+  }else mostrarPoema(m);
+  carta.classList.add("open");
+}
+sobres.addEventListener("click",e=>{const b=e.target.closest("[data-mes]");if(b)abrirMes(+b.dataset.mes)});
+document.getElementById("cartaPreg").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(simple(document.getElementById("pregInput").value).includes(simple(mesAbierto.respuesta))){
+    try{localStorage.setItem("mes"+mesAbierto.mes,"1")}catch(e){}
+    mostrarPoema(mesAbierto);
+  }else document.getElementById("pregPista").textContent="Casi… probá de nuevo";
+});
+const cerrarCarta=()=>carta.classList.remove("open");
+document.getElementById("cartaCerrar").onclick=cerrarCarta;
+carta.addEventListener("click",e=>{if(e.target===carta)cerrarCarta()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&carta.classList.contains("open"))cerrarCarta()});
+
 /* ---- El cielo del 12/4/2025, 3:00 (06:00 UTC), Costanera Norte ---- */
 const LST=15.48676*15, LAT=-34.57, R=Math.PI/180;
 function altaz(ra,dec){

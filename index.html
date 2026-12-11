@@ -32,7 +32,7 @@
 </div>
 <div id="confetti" aria-hidden="true"></div>
 
-<nav class="topnav" id="top"><a href="#inicio">Inicio</a><a href="#historia">Historia</a><a href="#diario">Diario</a><a href="#wrapped">Wrapped</a><a href="#lugares">Lugares</a><a href="#top10">Top 10</a></nav>
+<nav class="topnav" id="top"><a href="#inicio">Inicio</a><a href="#historia">Historia</a><a href="#diario">Diario</a><a href="#meses">Meses</a><a href="#wrapped">Wrapped</a><a href="#lugares">Lugares</a><a href="#top10">Top 10</a></nav>
 <button id="up" aria-label="Volver arriba">↑</button>
 <header class="band hero" id="inicio">
   <div class="kicker">Para Mati, de Sofi</div>
@@ -97,6 +97,30 @@
     <div class="pd" id="pd"></div>
     <div class="pt" id="pt"></div>
     <div class="nav"><button id="prev">← Anterior</button><button id="close">Cerrar</button><button id="next">Siguiente →</button></div>
+  </div>
+</div>
+
+<section class="band" id="meses">
+  <h2 class="sect-title">Doce meses, doce poemas</h2>
+  <p class="lead">Uno por cada mes de nuestro primer año. Tocá un sobre para abrirlo.</p>
+  <div class="sobres" id="sobres"></div>
+</section>
+
+<div id="carta" role="dialog" aria-modal="true" aria-labelledby="cartaTit">
+  <div class="carta">
+    <button class="cx" id="cartaCerrar" aria-label="Cerrar">×</button>
+    <h3 id="cartaTit"></h3>
+    <form id="cartaPreg" autocomplete="off">
+      <p id="pregTxt"></p>
+      <input id="pregInput" aria-label="Respuesta">
+      <button class="btn">Abrir</button>
+      <div id="pregPista" aria-live="polite"></div>
+    </form>
+    <div id="cartaCuerpo">
+      <img id="cartaFoto" alt="">
+      <div id="cartaPoema"></div>
+      <a id="cartaCancion" target="_blank" rel="noopener">♪ Escuchar la canción del mes</a>
+    </div>
   </div>
 </div>
 

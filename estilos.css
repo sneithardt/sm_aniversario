@@ -43,8 +43,8 @@ button{font:inherit;cursor:pointer}
 #confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 
-.topnav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.topnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 10px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.topnav{position:sticky;top:0;z-index:20;display:flex;justify-content:safe center;overflow-x:auto;scrollbar-width:none;gap:6px;padding:8px 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topnav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 10px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 .topnav a:hover{background:var(--paper)}
 #up{position:fixed;right:16px;bottom:18px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:22px;box-shadow:0 6px 18px rgb(0 0 0 / .2);opacity:0;pointer-events:none;transition:opacity .2s}
 #up.show{opacity:1;pointer-events:auto}
@@ -165,3 +165,25 @@ footer{text-align:center;color:var(--soft);font-family:Caveat,cursive;font-size:
 .sun{position:absolute;left:50%;bottom:-62vw;width:120vw;height:120vw;max-width:900px;max-height:900px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 45% 30%,#fff 0,#ffe7b0 18%,#f3a640 45%,#e0601e 80%);box-shadow:0 0 120px 30px rgb(255 160 60 / .35);z-index:1;display:none}
 .sun.on{display:block}
 .src{font-size:12px!important;color:#8f8aa8!important}
+
+/* ---------- Los 12 meses ---------- */
+.sobres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(min-width:640px){.sobres{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sobre{position:relative;aspect-ratio:4/3;border-radius:10px;border:0;padding:0;background:var(--paper);box-shadow:0 4px 14px rgb(58 18 32 / .12);color:var(--ink);overflow:hidden}
+.sobre::before{content:"";position:absolute;inset:0 0 auto 0;height:44%;background:var(--line);clip-path:polygon(0 0,100% 0,50% 100%)}
+.sobre .sello{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:16px;box-shadow:0 2px 6px rgb(0 0 0 / .2)}
+.sobre .nom{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-weight:700;font-size:13px}
+.sobre:not(:disabled):hover{transform:translateY(-2px)}
+.sobre:disabled{opacity:.45;cursor:default;box-shadow:none}
+.sobre:disabled .sello{background:var(--line);color:var(--soft);font-size:11px;font-weight:700}
+#carta{position:fixed;inset:0;z-index:45;background:rgb(30 10 16 / .6);display:none;place-items:center;padding:16px}
+#carta.open{display:grid}
+.carta{position:relative;width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:18px;padding:30px 24px 26px;box-shadow:0 20px 50px rgb(0 0 0 / .3);animation:up .35s ease-out}
+.carta h3{font-size:clamp(28px,7vw,36px);margin:0 0 16px}
+.carta .cx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--soft);font-size:26px}
+#cartaPreg{display:grid;gap:10px}
+#cartaPreg input{font:16px "Nunito Sans",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+#pregPista{font-family:Caveat,cursive;font-size:22px;color:var(--soft);min-height:1.4em}
+#cartaFoto{display:block;width:100%;border-radius:12px;margin:0 0 18px}
+#cartaPoema{font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.65;white-space:pre-line}
+#cartaCancion{display:inline-block;margin-top:20px;font-weight:700;color:var(--blue)}

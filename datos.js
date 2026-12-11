@@ -57,6 +57,139 @@ const DATOS = {
     ["2026-01-10","conocí a tu increíble familia, me quiero quedar a vivir acá"]
   ],
 
+  // ---------- LOS 12 MESES ----------
+  // Un bloque { } por mes, del 1 (enero) al 12 (diciembre).
+  // El poema va entre comillas invertidas `…` (backticks): así el
+  // texto puede tener varias líneas y se respetan los saltos.
+  // pregunta / respuesta: opcionales. Si hay pregunta, el sobre se
+  //   abre solo si la respuesta contiene la palabra de "respuesta"
+  //   (no importan mayúsculas ni tildes).
+  // foto: nombre del archivo de la foto (opcional, la sumamos más adelante).
+  // cancion: link de Spotify o YouTube (opcional).
+  // Un mes sin poema aparece como sobre cerrado, "pronto".
+  meses: [
+    {
+      mes: 9,
+      titulo: "Septiembre 💜",
+      pregunta: "",
+      respuesta: "",
+      foto: "",
+      cancion: "",
+      poema: `Quién iba a decir que aquel 12 de abril,
+entre música y luces,
+cuando no te creí que cumplías el 10 de septiembre y me mostraste tu documento en medio del boliche,
+iba a terminar celebrando la vida con vos.
+
+Soñamos con festejar a lo grande,
+con todos los nuestros compartiendo,
+y aunque los planes se dieron vuelta,
+terminamos viviendo algo hermoso de otra manera.
+
+Entre tu familia, la mía, amigos, rosas, detalles,
+septiembre me dejó algo más lindo:
+
+la certeza de que no importa tanto
+cómo salen las cosas que planeamos,
+si al final puedo mirar a mi lado
+y encontrarte a vos.
+
+Porque si algo entendí este mes,
+es que así quiero que sea siempre:
+compartir los días importantes,
+los planes que salen y los que no,
+celebrar tu vida, celebrar la mía
+y, en el medio de todo,
+seguir eligiéndonos a los dos.`,
+    },
+    {
+      mes: 10,
+      titulo: "Octubre 💚",
+      pregunta: "",
+      respuesta: "",
+      foto: "",
+      cancion: "",
+      poema: `Cuando miro esta foto,
+me pasan mil cosas por la cabeza,
+pero hay algo que siempre vuelve:
+qué loco haber deseado tanto un amor
+y terminar encontrando más de lo que soñaba.
+Siempre tuve como referencia
+el amor de mi hermana y mi cuñado,
+esa familia tan linda,
+esa forma de elegirse
+que me hacía pensar
+que algún día quería algo así.
+Y de repente llegaste vos,
+y sin darme cuenta,
+empezamos a construir algo
+que hoy siento que supera
+hasta lo que alguna vez admiré.
+Y lo más lindo de todo
+es que todavía nos queda tanto…
+tantos años, tantos sueños,
+tantas versiones de nosotros
+que todavía no conocemos.
+A veces te miro y me cuesta creer
+que esa persona que tanto quería encontrar
+hoy esté acá, conmigo,
+compartiendo mis días
+y convirtiéndose en mi lugar favorito.
+Y si esto es apenas el comienzo,
+si todavía nos queda una vida entera por delante,
+no puedo evitar pensar
+en todo lo hermoso que nos espera.
+Porque yo soñaba con un amor lindo,
+pero nunca imaginé
+que iba a tener tantas ganas
+de vivir toda una vida con alguien
+como las que tengo con vos.`,
+    },
+    {
+      mes: 11,
+      titulo: "Noviembre 💙",
+      pregunta: "",
+      respuesta: "",
+      foto: "",
+      cancion: "",
+      poema: `Primero, boquita y nosotros campeones.
+Es increíble ver como compartis tu felicidad conmigo,
+como me haces parte de cada partecita de tu vida.
+
+Alegría, eso que tanto buscaba en una persona,
+que en vos hay de sobra.
+Mati? siempre sonriendo
+Mati? siempre alegre
+Mati? siempre amoroso
+Mati? siempre atento
+Mati? siempre cuidándote
+
+Mati también es humano y tiene sus momentos,
+no se puede sostener una vida siempre arriba, pero vos lo haces.
+Incluso cuando todo se pone un poquito gris, vos alumbras como el solcito caliente al amanecer.`,
+    },
+    {
+      mes: 12,
+      titulo: "Diciembre 💛",
+      pregunta: "",
+      respuesta: "",
+      foto: "",
+      cancion: "",
+      poema: `Último mes del año y también de nuestro primer año,
+primer año de una vida juntos,
+una vida juntos que es muchísimo más de lo que algún día imaginamos.
+
+En la cama con vos,
+recibiendo los se viene y mil besitos que lo acompañan.
+Son los mismos que hace meses atrás, no hay diferencias, no hay menos, cada vez hay más.
+
+Con vos confirmo lo que alguna vez afirmé con seguridad pero sin pruebas,
+no existe etapa de enamoramiento cuando se ama de verdad.
+
+Cómo pude haber tenido tanta suerte en esta vida?
+Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar con el mejor hombre que existe, VOS.`,
+    },
+  ],
+
   // ---------- MI TOP 10 ----------
   // En orden, del 1 al 10.
   topSofi: [
