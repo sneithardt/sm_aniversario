@@ -90,8 +90,9 @@ function abrirGaleria(nombre){
   pista.replaceChildren(...fotos.map((f,i)=>{
     const d=document.createElement("div");d.className="galfoto";
     const media=f.foto?Object.assign(document.createElement("img"),{src:f.foto,alt:f.nota||""}):Object.assign(document.createElement("div"),{className:"vacia",textContent:`Foto ${i+1}`});
-    const t=document.createElement("b");t.textContent=f.nota||`#${i+1}`;
-    const s=document.createElement("span");s.textContent=[f.fecha,f.lugar].filter(Boolean).join(" · ");
+    /* Título: la nota, o si no hay, el lugar. Abajo: fecha y lugar (si el lugar no se usó de título). */
+    const t=document.createElement("b");t.textContent=f.nota||f.lugar||`#${i+1}`;
+    const s=document.createElement("span");s.textContent=[f.fecha,f.nota?f.lugar:""].filter(Boolean).join(" · ");
     d.append(media,t,s);return d;
   }));
   galeria.classList.add("open");document.body.style.overflow="hidden";
