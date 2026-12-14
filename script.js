@@ -77,7 +77,7 @@ document.getElementById("wnext").onclick=()=>step(1);
 const fmt=n=>n.toLocaleString("es-AR");
 const countObs=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;
   const el=e.target,n=+el.dataset.n,t0=performance.now(),dur=Math.min(1600,n*350);
-  const run=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=fmt(Math.round(n*(1-(1-p)**3)));if(p<1)requestAnimationFrame(run)};
+  const run=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=(el.dataset.pre||"")+fmt(Math.round(n*(1-(1-p)**3)));if(p<1)requestAnimationFrame(run)};
   requestAnimationFrame(run);countObs.unobserve(el)}},{threshold:.6});
 /* Los números que salen de una lista de datos.js (data-n-de="nombre") se cuentan solos */
 document.querySelectorAll("[data-n-de]").forEach(el=>el.dataset.n=DATOS[el.dataset.nDe].length);
