@@ -187,3 +187,18 @@ footer{text-align:center;color:var(--soft);font-family:Caveat,cursive;font-size:
 #cartaFoto{display:block;width:100%;border-radius:12px;margin:0 0 18px}
 #cartaPoema{font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.65;white-space:pre-line}
 #cartaCancion{display:inline-block;margin-top:20px;font-weight:700;color:var(--blue)}
+
+/* ---------- Galería de fotos (pantalla completa) ---------- */
+.vertodas{align-self:flex-start;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgb(255 255 255 / .7);background:rgb(255 255 255 / .12);color:#fff;font-weight:700}
+#galeria{position:fixed;inset:0;z-index:75;background:#140a0e;display:none;flex-direction:column}
+#galeria.open{display:flex}
+#galCerrar{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255 / .14);color:#fff;font-size:24px}
+.galpista{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.galpista::-webkit-scrollbar{display:none}
+.galfoto{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:64px 20px 10px;color:#fff;text-align:center}
+.galfoto img,.galfoto .vacia{width:min(100%,460px);max-height:62vh;object-fit:contain;border-radius:14px}
+.galfoto .vacia{aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(160deg,#c98a2b,#8a4f12);font:600 22px Fraunces,serif}
+.galfoto b{font:600 22px/1.2 Fraunces,serif}
+.galfoto span{color:#d9c9cf;font-size:15px}
+.galnav{display:flex;justify-content:center;align-items:center;gap:18px;padding:12px 0 22px;color:#d9c9cf;font-variant-numeric:tabular-nums}
+.galnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgb(255 255 255 / .3);background:rgb(255 255 255 / .08);color:#fff;font-size:20px}

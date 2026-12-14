@@ -142,8 +142,9 @@
         <path d="M60 46c4 0 6-3 5-6s-6-5-10-3-7 7-5 12 9 9 16 8 14-7 14-15-8-16-19-17-22 4-26 13" fill="none" stroke="#a5652a" stroke-width="4" stroke-linecap="round"/>
         <path d="M30 40c10-6 30-4 38 2M46 56c10 4 26 2 34-4" stroke="#fff8ee" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>
       </svg>
-      <div class="big" data-n="3">0</div>
+      <div class="big" data-n-de="rolesDeCanela">0</div>
       <p>El primero fue en nuestra segunda cita, el 22 de noviembre: ese que tanto querías invitarme desde la noche que nos conocimos.</p>
+      <button class="vertodas" data-galeria="rolesDeCanela">Ver los roles de canela →</button>
     </div>
     <div class="card c1">
       <span class="tag">"Te amo" en nuestro WhatsApp</span>
@@ -329,6 +330,12 @@
   <button class="tapzone l" id="tapL" aria-label="Anterior"></button>
   <button class="tapzone r" id="tapR" aria-label="Siguiente"></button>
   <div class="skynav"><button id="sPrev" aria-label="Anterior">←</button><button id="sNext" aria-label="Siguiente">→</button></div>
+</div>
+
+<div id="galeria" role="dialog" aria-modal="true" aria-label="Galería de fotos">
+  <button id="galCerrar" aria-label="Cerrar">×</button>
+  <div class="galpista" id="galPista"></div>
+  <div class="galnav"><button id="galAnt" aria-label="Foto anterior">←</button><span id="galCont"></span><button id="galSig" aria-label="Foto siguiente">→</button></div>
 </div>
 
 <footer class="band">Continuará: los 12 meses, uno por poema.</footer>

@@ -190,6 +190,20 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
     },
   ],
 
+  // ---------- ROLES DE CANELA ----------
+  // Uno por cada rol compartido. La tarjeta del Wrapped cuenta
+  // cuántos hay en esta lista, así que el número se actualiza solo.
+  // foto: ruta del archivo dentro de la carpeta fotos/ (ej. "fotos/rol-1.jpg").
+  // Si la foto está vacía, se muestra un recuadro de muestra.
+  rolesDeCanela: [
+    { foto: "", fecha: "22/11/2025", lugar: "Melaza, Belgrano", nota: "El primero, en nuestra segunda cita" },
+    { foto: "", fecha: "", lugar: "", nota: "" },
+    { foto: "", fecha: "", lugar: "", nota: "" },
+    { foto: "", fecha: "", lugar: "", nota: "" },
+    { foto: "", fecha: "", lugar: "", nota: "" },
+    { foto: "", fecha: "", lugar: "", nota: "" },
+  ],
+
   // ---------- MI TOP 10 ----------
   // En orden, del 1 al 10.
   topSofi: [

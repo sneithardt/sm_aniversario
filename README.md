@@ -42,6 +42,8 @@ Con el diario pasa lo mismo: `script.js` recorre `DATOS.diario` y arma el calend
 
 **Agregar un poema** (`datos.js`, dentro de `meses: [ … ]`): copiá un bloque `{ mes: …, … },` completo y cambiá el número de mes, el título y el poema. El poema va entre comillas invertidas `` ` `` (backticks), que permiten escribir varias líneas: los saltos de línea se respetan tal cual. Para que el sobre pida una pregunta antes de abrirse, completá `pregunta` y `respuesta`.
 
+**Fotos de los roles de canela** (`datos.js`, en `rolesDeCanela`): un bloque `{ foto, fecha, lugar, nota }` por rol. Las fotos van en la carpeta `fotos/` y se nombran con su ruta, por ejemplo `foto: "fotos/rol-1.jpg"`. El número de la tarjeta del Wrapped sale de la cantidad de elementos de la lista (`.length`), así que si agregás un rol, el número sube solo. Con `data-galeria="nombreDeLaLista"` en un botón del HTML se abre la galería de cualquier lista de fotos de `datos.js`.
+
 **Cambiar mi top 10** (`datos.js`, en `topSofi`): un momento por línea, entre comillas, en orden.
 
 **Agregar una tarjeta al Wrapped** (`index.html`, dentro de `id="wrapped"`): copiá un bloque `<div class="card c1">…</div>` completo y pegalo donde quieras.
