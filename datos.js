@@ -198,7 +198,7 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
   rolesDeCanela: [
     { foto: "fotos/rol-1.jpg", fecha: "22/11/2025", lugar: "Melaza", nota: "El primero, en nuestra segunda cita" },
     { foto: "fotos/rol-2.jpg", fecha: "17/01/2026", lugar: "Meridiano", nota: "Meriendita en Devoto" },
-    { foto: "fotos/rol-3.jpg", fecha: "12/02/2026", lugar: "Aroma Rolls", nota: "Rollcitos para el Día de los Enamorados" },
+    { foto: "fotos/rol-3.jpg", fecha: "12/02/2026", lugar: "Aroma Rolls", nota: "Rollcitos el Día de los Enamorados" },
     { foto: "fotos/rol-4.jpg", fecha: "02/05/2026", lugar: "Fornito", nota: "Rollcitos en casa" },
     { foto: "fotos/rol-5.jpg", fecha: "24/05/2026", lugar: "", nota: "Rollcitos en la cama" },
     { foto: "fotos/rol-6.jpg", fecha: "21/06/2026", lugar: "Hierbabuena", nota: "Haciéndote probar mi roll preferido" },
