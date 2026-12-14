@@ -202,6 +202,19 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
     { foto: "", fecha: "", lugar: "", nota: "" },
     { foto: "", fecha: "", lugar: "", nota: "" },
     { foto: "", fecha: "", lugar: "", nota: "" },
+    { foto: "", fecha: "", lugar: "", nota: "" },
+  ],
+
+  // ---------- FIESTAS JUNTOS ----------
+  // Igual que los roles de canela: una por fiesta, en orden.
+  fiestas: [
+    { foto: "", fecha: "01/01/2026", lugar: "", nota: "Año Nuevo: la del golazo" },
+    { foto: "", fecha: "", lugar: "", nota: "" },
+    { foto: "", fecha: "", lugar: "", nota: "" },
+    { foto: "", fecha: "", lugar: "", nota: "" },
+    { foto: "", fecha: "", lugar: "", nota: "" },
+    { foto: "", fecha: "", lugar: "", nota: "" },
+    { foto: "", fecha: "", lugar: "", nota: "" },
   ],
 
   // ---------- MI TOP 10 ----------
