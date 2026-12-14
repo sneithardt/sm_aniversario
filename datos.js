@@ -210,7 +210,7 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
   // Igual que los roles de canela: una por fiesta, en orden.
   fiestas: [
     { foto: "fotos/fiesta-1.jpg", fecha: "01/01/2026", lugar: "Quinta en zona oeste", nota: "Fin de año" },
-    { foto: "fotos/fiesta-2.jpg", fecha: "03/02/2026", lugar: "", nota: "Quinta con tus amigos" },
+    { foto: "fotos/fiesta-2.jpg", fecha: "03/02/2026", lugar: "", nota: "Quintita con tus amigos" },
     { foto: "fotos/fiesta-3.jpg", fecha: "11/04/2026", lugar: "Cattaneo en Ciudad Universitaria", nota: "Aniversario de conocernos" },
     { foto: "fotos/fiesta-4.jpg", fecha: "12/04/2026", lugar: "Sky Bar", nota: "After de Cattaneo con Fer, Pauli y Vera" },
     { foto: "fotos/fiesta-5.jpg", fecha: "01/05/2026", lugar: "The Bow", nota: "Playita con nuestros amigos" },
