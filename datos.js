@@ -209,13 +209,14 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
   // ---------- FIESTAS JUNTOS ----------
   // Igual que los roles de canela: una por fiesta, en orden.
   fiestas: [
-    { foto: "", fecha: "01/01/2026", lugar: "", nota: "Año Nuevo: la del golazo" },
-    { foto: "", fecha: "", lugar: "", nota: "" },
-    { foto: "", fecha: "", lugar: "", nota: "" },
-    { foto: "", fecha: "", lugar: "", nota: "" },
-    { foto: "", fecha: "", lugar: "", nota: "" },
-    { foto: "", fecha: "", lugar: "", nota: "" },
-    { foto: "", fecha: "", lugar: "", nota: "" },
+    { foto: "fotos/fiesta-1.jpg", fecha: "01/01/2026", lugar: "Quinta en zona oeste", nota: "Fin de año" },
+    { foto: "fotos/fiesta-2.jpg", fecha: "03/02/2026", lugar: "", nota: "Quinta con tus amigos" },
+    { foto: "fotos/fiesta-3.jpg", fecha: "11/04/2026", lugar: "Cattaneo en Ciudad Universitaria", nota: "Aniversario de conocernos" },
+    { foto: "fotos/fiesta-4.jpg", fecha: "", lugar: "Sky Bar", nota: "After de Cattaneo con Fer, Pauli y Vera" },
+    { foto: "fotos/fiesta-5.jpg", fecha: "01/05/2026", lugar: "The Bow", nota: "Playita con nuestros amigos" },
+    { foto: "fotos/fiesta-6.jpg", fecha: "07/06/2026", lugar: "Futura", nota: "Cumple Axel" },
+    { foto: "fotos/fiesta-7.jpg", fecha: "05/10/2026", lugar: "Mandarine Park", nota: "Miss Monique" },
+    { foto: "fotos/fiesta-8.jpg", fecha: "", lugar: "2GTHR en el Autódromo de Buenos Aires", nota: "Guy J" },
   ],
 
   // ---------- MI TOP 10 ----------
