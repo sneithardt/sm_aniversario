@@ -197,13 +197,13 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
   // Si la foto está vacía, se muestra un recuadro de muestra.
   rolesDeCanela: [
     { foto: "fotos/rol-1.jpg", fecha: "22/11/2025", lugar: "Melaza", nota: "El primero, en nuestra segunda cita" },
-    { foto: "fotos/rol-2.jpg", fecha: "17/01/2026", lugar: "Meridiano", nota: "" },
-    { foto: "fotos/rol-3.jpg", fecha: "12/02/2026", lugar: "", nota: "Los roles del Día de los Enamorados" },
+    { foto: "fotos/rol-2.jpg", fecha: "17/01/2026", lugar: "Meridiano", nota: "Meriendita en Devoto" },
+    { foto: "fotos/rol-3.jpg", fecha: "12/02/2026", lugar: "Aroma Rolls", nota: "Los roles del Día de los Enamorados" },
     { foto: "fotos/rol-4.jpg", fecha: "02/05/2026", lugar: "Fornito", nota: "" },
     { foto: "fotos/rol-5.jpg", fecha: "24/05/2026", lugar: "", nota: "Unos rolcitos en la cama" },
     { foto: "fotos/rol-6.jpg", fecha: "21/06/2026", lugar: "Hierbabuena", nota: "" },
     { foto: "fotos/rol-7.jpg", fecha: "22/08/2026", lugar: "Fornito", nota: "En la plaza" },
-    { foto: "fotos/rol-8.jpg", fecha: "10/10/2026", lugar: "Bien Être Café", nota: "" },
+    { foto: "fotos/rol-8.jpg", fecha: "10/10/2026", lugar: "Bien Être Café", nota: "Una merienda por Villa del Parque" },
   ],
 
   // ---------- FIESTAS JUNTOS ----------
