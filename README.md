@@ -40,7 +40,7 @@ Con el diario pasa lo mismo: `script.js` recorre `DATOS.diario` y arma el calend
 
 **Cambiar la hora de un contador** (`datos.js`, en `contadores`): `"2025-04-12T03:00:00-03:00"` es el 12/4/2025 a las 3:00, hora de Argentina.
 
-**Agregar un poema** (`datos.js`, dentro de `meses: [ … ]`): copiá un bloque `{ mes: …, … },` completo y cambiá el número de mes, el título y el poema. El poema va entre comillas invertidas `` ` `` (backticks), que permiten escribir varias líneas: los saltos de línea se respetan tal cual. Para que el sobre pida una pregunta antes de abrirse, completá `pregunta` y `respuesta`.
+**Agregar un poema** (`datos.js`, dentro de `meses: [ … ]`): copiá un bloque `{ mes: …, … },` completo y cambiá el número de mes, el título y el poema. El poema va entre comillas invertidas `` ` `` (backticks), que permiten escribir varias líneas: los saltos de línea se respetan tal cual. Para que el sobre pida una pregunta antes de abrirse, completá `pregunta` y `respuesta`. Las fotos del mes van en `fotos: ["fotos/mes-1.jpg", …]`: dentro de la carta se pasan deslizando.
 
 **Fotos de los roles de canela** (`datos.js`, en `rolesDeCanela`): un bloque `{ foto, fecha, lugar, nota }` por rol. Las fotos van en la carpeta `fotos/` y se nombran con su ruta, por ejemplo `foto: "fotos/rol-1.jpg"`. El número de la tarjeta del Wrapped sale de la cantidad de elementos de la lista (`.length`), así que si agregás un rol, el número sube solo. Con `data-galeria="nombreDeLaLista"` en un botón del HTML se abre la galería de cualquier lista de fotos de `datos.js`.
 

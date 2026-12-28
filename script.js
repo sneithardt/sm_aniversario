@@ -145,7 +145,10 @@ let mesAbierto=null;
 function mostrarPoema(m){
   document.getElementById("cartaPreg").hidden=true;
   document.getElementById("cartaCuerpo").hidden=false;
-  const foto=document.getElementById("cartaFoto");foto.hidden=!m.foto;if(m.foto)foto.src=m.foto;
+  /* Las fotos del mes: una <img> por cada ruta de la lista m.fotos */
+  const tira=document.getElementById("cartaFotos");
+  tira.replaceChildren(...m.fotos.map(src=>Object.assign(document.createElement("img"),{src,alt:"",loading:"lazy"})));
+  tira.hidden=m.fotos.length===0;tira.scrollLeft=0;
   document.getElementById("cartaPoema").textContent=m.poema;
   const c=document.getElementById("cartaCancion");c.hidden=!m.cancion;if(m.cancion)c.href=m.cancion;
 }

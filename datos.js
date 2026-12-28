@@ -64,7 +64,7 @@ const DATOS = {
   // pregunta / respuesta: opcionales. Si hay pregunta, el sobre se
   //   abre solo si la respuesta contiene la palabra de "respuesta"
   //   (no importan mayúsculas ni tildes).
-  // foto: nombre del archivo de la foto (opcional, la sumamos más adelante).
+  // fotos: lista de fotos del mes, en orden (se pasan deslizando dentro de la carta).
   // cancion: link de Spotify o YouTube (opcional).
   // Un mes sin poema aparece como sobre cerrado, "pronto".
   meses: [
@@ -73,7 +73,7 @@ const DATOS = {
       titulo: "Enero 🧡",
       pregunta: "",
       respuesta: "",
-      foto: "",
+      fotos: ["fotos/enero-1.jpg", "fotos/enero-2.jpg", "fotos/enero-3.jpg", "fotos/enero-4.jpg", "fotos/enero-5.jpg"],
       cancion: "",
       poema: `El deseo inmenso de ponerle un nombre a este mar de sentimientos,
 para así llamarte mi novio y gritarlo al mundo entero.
@@ -95,7 +95,7 @@ tan inefable que me hace sentir que jamás se va a acabar.`,
       titulo: "Febrero ❤️",
       pregunta: "",
       respuesta: "",
-      foto: "",
+      fotos: ["fotos/febrero-1.jpg", "fotos/febrero-2.jpg", "fotos/febrero-3.jpg", "fotos/febrero-4.jpg", "fotos/febrero-5.jpg"],
       cancion: "",
       poema: `Festejar algo tan lindo como amar,
 amar tan lindo que merezca celebrarse.
@@ -118,7 +118,7 @@ son dos individuos compartiendo el sueño de construir juntos ese para siempre t
       titulo: "Marzo 💚",
       pregunta: "",
       respuesta: "",
-      foto: "",
+      fotos: ["fotos/marzo-1.jpg", "fotos/marzo-2.jpg", "fotos/marzo-3.jpg", "fotos/marzo-4.jpg", "fotos/marzo-5.jpg", "fotos/marzo-6.jpg", "fotos/marzo-7.jpg", "fotos/marzo-8.jpg", "fotos/marzo-9.jpg", "fotos/marzo-10.jpg"],
       cancion: "",
       poema: `Se anuncian las vacaciones,
 siento aire fresco llegando a nosotros.
@@ -143,7 +143,7 @@ y prometo que jamás te va a faltar mi amor.`,
       titulo: "Septiembre 💜",
       pregunta: "",
       respuesta: "",
-      foto: "",
+      fotos: [],
       cancion: "",
       poema: `Quién iba a decir que aquel 12 de abril,
 entre música y luces,
@@ -176,7 +176,7 @@ seguir eligiéndonos a los dos.`,
       titulo: "Octubre 💚",
       pregunta: "",
       respuesta: "",
-      foto: "",
+      fotos: [],
       cancion: "",
       poema: `Cuando miro esta foto,
 me pasan mil cosas por la cabeza,
@@ -219,7 +219,7 @@ como las que tengo con vos.`,
       titulo: "Noviembre 💙",
       pregunta: "",
       respuesta: "",
-      foto: "",
+      fotos: [],
       cancion: "",
       poema: `Primero, boquita y nosotros campeones.
 Es increíble ver como compartis tu felicidad conmigo,
@@ -242,7 +242,7 @@ Incluso cuando todo se pone un poquito gris, vos alumbras como el solcito calien
       titulo: "Diciembre 💛",
       pregunta: "",
       respuesta: "",
-      foto: "",
+      fotos: [],
       cancion: "",
       poema: `Último mes del año y también de nuestro primer año,
 primer año de una vida juntos,
