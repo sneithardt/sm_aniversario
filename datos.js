@@ -69,6 +69,76 @@ const DATOS = {
   // Un mes sin poema aparece como sobre cerrado, "pronto".
   meses: [
     {
+      mes: 1,
+      titulo: "Enero 🧡",
+      pregunta: "",
+      respuesta: "",
+      foto: "",
+      cancion: "",
+      poema: `El deseo inmenso de ponerle un nombre a este mar de sentimientos,
+para así llamarte mi novio y gritarlo al mundo entero.
+
+El deseo profundo de empezar a escribir nuestra historia,
+para que el mundo sepa que, entre tantos caminos, encontramos el mismo.
+
+El deseo latente de crear momentos,
+construir recuerdos,
+conocer la capacidad de nuestros sentimientos
+y conocernos a nosotros mismos atravesados por ellos.
+
+El deseo de amarnos toda la vida,
+amarnos de esa forma inefable,
+tan inefable que me hace sentir que jamás se va a acabar.`,
+    },
+    {
+      mes: 2,
+      titulo: "Febrero ❤️",
+      pregunta: "",
+      respuesta: "",
+      foto: "",
+      cancion: "",
+      poema: `Festejar algo tan lindo como amar,
+amar tan lindo que merezca celebrarse.
+
+Te celebro cada mañana,
+sabiendo que mañana te voy a amar más que hoy.
+
+Sos aún más de lo que soñaba alcanzar.
+Creí que no me alcanzaría la vida para encontrarte y acá estás.
+
+Demostrémosle cuánto deseábamos esto,
+vayamos por todo y más.
+Ilusionémonos y esta vez sin miedo.
+
+Ya no son sueños individuales,
+son dos individuos compartiendo el sueño de construir juntos ese para siempre tan difícil de alcanzar.`,
+    },
+    {
+      mes: 3,
+      titulo: "Marzo 💚",
+      pregunta: "",
+      respuesta: "",
+      foto: "",
+      cancion: "",
+      poema: `Se anuncian las vacaciones,
+siento aire fresco llegando a nosotros.
+Nosotros, a punto de saltar y descubrirnos cada vez más.
+
+Te descubro tan paciente, atento, amoroso, alegre, respetuoso.
+Me cuidás y me ponés por delante de todo.
+Me amás hasta con una mirada,
+me mirás y me acariciás el alma.
+
+En el camino nos han dicho cosas,
+que esta experiencia nos dejaría al desnudo ante el otro.
+Y hoy elijo aún más que ayer a quien tengo enfrente,
+porque ayer sabía que era para siempre,
+hoy lo confirmo.
+
+Dejame acurrucarme la vida entera en vos
+y prometo que jamás te va a faltar mi amor.`,
+    },
+    {
       mes: 9,
       titulo: "Septiembre 💜",
       pregunta: "",
@@ -217,6 +287,7 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
     { foto: "fotos/fiesta-6.jpg", fecha: "07/06/2026", lugar: "Futura", nota: "Cumple Axel" },
     { foto: "fotos/fiesta-7.jpg", fecha: "05/10/2026", lugar: "Mandarine Park", nota: "Miss Monique" },
     { foto: "fotos/fiesta-8.jpg", fecha: "28/11/2026", lugar: "2GTHR en el Autódromo de Buenos Aires", nota: "Guy J" },
+    { foto: "fotos/fiesta-9.jpg", fecha: "25/12/2026", lugar: "Fiesta Mare Boa en el bar Atahalley, Maracaipe", nota: "Navidad en la playa" },
   ],
 
   // ---------- MI TOP 10 ----------

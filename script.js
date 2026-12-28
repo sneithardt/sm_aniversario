@@ -138,7 +138,7 @@ const simple=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").
 const porMes=Object.fromEntries(DATOS.meses.map(m=>[m.mes,m]));
 sobres.innerHTML=NOMBRES.map((n,i)=>{
   const m=porMes[i+1];
-  return m?`<button class="sobre" data-mes="${i+1}"><span class="sello">${[...m.titulo].pop()}</span><span class="nom">${n}</span></button>`
+  return m?`<button class="sobre" data-mes="${i+1}"><span class="sello">${m.titulo.split(" ").pop()}</span><span class="nom">${n}</span></button>`
           :`<button class="sobre" disabled><span class="sello">pronto</span><span class="nom">${n}</span></button>`;
 }).join("");
 let mesAbierto=null;
