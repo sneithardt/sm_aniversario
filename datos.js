@@ -64,7 +64,8 @@ const DATOS = {
   // pregunta / respuesta: opcionales. Si hay pregunta, el sobre se
   //   abre solo si la respuesta contiene la palabra de "respuesta"
   //   (no importan mayúsculas ni tildes).
-  // fotos: lista de fotos del mes, en orden (se pasan deslizando dentro de la carta).
+  // fotos: lista de fotos y videos del mes, en orden (se pasan deslizando dentro de la carta).
+  //   Un video es un .mp4 y usa como portada el .jpg con el mismo nombre.
   // cancion: link de Spotify o YouTube (opcional).
   // Un mes sin poema aparece como sobre cerrado, "pronto".
   meses: [
@@ -118,7 +119,34 @@ son dos individuos compartiendo el sueño de construir juntos ese para siempre t
       titulo: "Marzo 💚",
       pregunta: "",
       respuesta: "",
-      fotos: ["fotos/marzo-1.jpg", "fotos/marzo-2.jpg", "fotos/marzo-3.jpg", "fotos/marzo-4.jpg", "fotos/marzo-5.jpg", "fotos/marzo-6.jpg", "fotos/marzo-7.jpg", "fotos/marzo-8.jpg", "fotos/marzo-9.jpg", "fotos/marzo-10.jpg"],
+      fotos: [
+        "fotos/marzo-1.jpg",
+        "fotos/marzo-2.jpg",
+        "fotos/marzo-3.jpg",
+        "fotos/marzo-4.jpg",
+        "fotos/marzo-5.jpg",
+        "fotos/marzo-6.jpg",
+        "fotos/marzo-7.jpg",
+        "fotos/marzo-8.jpg",
+        "fotos/marzo-9.jpg",
+        "fotos/marzo-10.jpg",
+        "fotos/marzo-11.jpg",
+        "fotos/marzo-12.jpg",
+        "fotos/marzo-video-1.mp4",
+        "fotos/marzo-13.jpg",
+        "fotos/marzo-14.jpg",
+        "fotos/marzo-15.jpg",
+        "fotos/marzo-16.jpg",
+        "fotos/marzo-17.jpg",
+        "fotos/marzo-18.jpg",
+        "fotos/marzo-19.jpg",
+        "fotos/marzo-20.jpg",
+        "fotos/marzo-video-2.mp4",
+        "fotos/marzo-21.jpg",
+        "fotos/marzo-22.jpg",
+        "fotos/marzo-23.jpg",
+        "fotos/marzo-24.jpg",
+      ],
       cancion: "",
       poema: `Se anuncian las vacaciones,
 siento aire fresco llegando a nosotros.

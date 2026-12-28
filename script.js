@@ -147,7 +147,10 @@ function mostrarPoema(m){
   document.getElementById("cartaCuerpo").hidden=false;
   /* Las fotos del mes: una <img> por cada ruta de la lista m.fotos */
   const tira=document.getElementById("cartaFotos");
-  tira.replaceChildren(...m.fotos.map(src=>Object.assign(document.createElement("img"),{src,alt:"",loading:"lazy"})));
+  /* Si la ruta termina en .mp4 es un video (con controles y portada .jpg); si no, una foto */
+  tira.replaceChildren(...m.fotos.map(src=>src.endsWith(".mp4")
+    ?Object.assign(document.createElement("video"),{src,poster:src.replace(".mp4",".jpg"),controls:true,playsInline:true,preload:"none"})
+    :Object.assign(document.createElement("img"),{src,alt:"",loading:"lazy"})));
   tira.hidden=m.fotos.length===0;tira.scrollLeft=0;
   document.getElementById("cartaPoema").textContent=m.poema;
   const c=document.getElementById("cartaCancion");c.hidden=!m.cancion;if(m.cancion)c.href=m.cancion;
@@ -173,7 +176,7 @@ document.getElementById("cartaPreg").addEventListener("submit",e=>{
     mostrarPoema(mesAbierto);
   }else document.getElementById("pregPista").textContent="Casi… probá de nuevo";
 });
-const cerrarCarta=()=>carta.classList.remove("open");
+const cerrarCarta=()=>{carta.classList.remove("open");carta.querySelectorAll("video").forEach(v=>v.pause())};
 document.getElementById("cartaCerrar").onclick=cerrarCarta;
 carta.addEventListener("click",e=>{if(e.target===carta)cerrarCarta()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&carta.classList.contains("open"))cerrarCarta()});
