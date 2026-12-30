@@ -406,7 +406,10 @@ como las que tengo con vos.`,
       titulo: "Noviembre 💙",
       pregunta: "",
       respuesta: "",
-      fotos: [],
+      fotos: [
+        "fotos/noviembre-1.jpg", "fotos/noviembre-2.jpg", "fotos/noviembre-3.jpg", "fotos/noviembre-4.jpg",
+        "fotos/noviembre-5.jpg", "fotos/noviembre-6.jpg", "fotos/noviembre-7.jpg",
+      ],
       cancion: "",
       poema: `Primero, boquita y nosotros campeones.
 Es increíble ver como compartis tu felicidad conmigo,
