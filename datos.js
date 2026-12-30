@@ -191,6 +191,72 @@ pero, sobre todo,
 que nunca nos falte la compañía del otro.`,
     },
     {
+      mes: 7,
+      titulo: "Julio 🩶",
+      pregunta: "",
+      respuesta: "",
+      fotos: ["fotos/julio-1.jpg", "fotos/julio-2.jpg", "fotos/julio-3.jpg", "fotos/julio-4.jpg", "fotos/julio-5.jpg"],
+      cancion: "",
+      poema: `Cuando no tengo ganas,
+cuando la vida me pesa,
+cuando la angustia me ataca,
+cuando los grises me acompañan,
+vos siempre conseguís que la paleta de mi vida
+tenga un poquito más de color.
+
+Aprendí que los momentos malos,
+al igual que los buenos,
+vienen y van, no son para siempre.
+Y entre todo eso que la vida trae y se lleva,
+me quedo con la certeza
+de que tengo quien me cargue la nafta
+que necesito para seguir.
+
+Me acompaña ese pintor
+que le pone color a mis pinturas
+de grises y negros.
+
+Me acompaña ese solcito
+que aparece incluso cuando el cielo está nublado.
+
+Me acompaña ese jardinero
+que hace florecer hasta mis días más apagados.
+
+Me acompaña esa mantita
+que me abriga cuando tengo un poquito de frío.
+
+Me acompaña esa brisa fresca
+que llega en un día de mucho calor.
+
+Me acompaña ese azúcar
+que endulza mi café.
+
+Me acompaña ese músico
+que encuentra melodías en mis silencios.
+
+Me acompaña ese traductor
+que entiende lo que me pasa
+cuando ni yo sé cómo explicarlo.
+
+Me acompaña ese amor
+que me regala sus caricias cuando estoy triste,
+sus sonrisas cuando estoy contenta
+y simplemente su compañía
+cuando solo estoy viviendo.
+
+Y qué suerte la mía,
+que todas esas cosas que me hacen bien
+tengan una misma persona detrás.
+
+Porque ese pintor, ese solcito, ese jardinero,
+esa mantita, esa brisa, ese azúcar,
+ese músico, ese traductor y ese amor…
+
+sos vos.
+
+Y qué lindo que seas vos.`,
+    },
+    {
       mes: 9,
       titulo: "Septiembre 💜",
       pregunta: "",
