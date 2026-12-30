@@ -211,6 +211,16 @@ Pero cada vez que lo leo me hace acordar a nosotros, a todo lo que fuimos vivien
 Así que este te lo debo: cuando quieras, te lo leo yo.`,
     },
     {
+      mes: 6,
+      titulo: "Junio 🤍",
+      pregunta: "",
+      respuesta: "",
+      fotos: ["fotos/junio-1.jpg", "fotos/junio-2.jpg", "fotos/junio-3.jpg", "fotos/junio-4.jpg"],
+      cancion: "",
+      poema: `Me hacés sentir elegida incluso cuando no compartimos el mismo espacio.
+Y yo, que podría elegir cualquier plan, cada vez tengo más ganas de que todos mis planes te incluyan.`,
+    },
+    {
       mes: 7,
       titulo: "Julio 🩶",
       pregunta: "",
