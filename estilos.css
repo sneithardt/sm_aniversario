@@ -217,3 +217,10 @@ footer{text-align:center;color:var(--soft);font-family:Caveat,cursive;font-size:
 .frascolistas ul{margin:0;padding-left:18px;color:var(--soft);font-size:14px}
 .frascolistas li{cursor:pointer;padding:2px 0}
 .frascobtns .ghost{color:var(--soft);border:1.5px dashed var(--soft);background:transparent}
+/* Popup del papelito */
+.pop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(40,12,24,.5)}
+.pop[hidden]{display:none}
+.papel{position:relative;width:100%;max-width:340px;padding:30px 20px 20px;border-radius:6px;border-top:12px solid;background:#fffaf0;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.3);animation:salePapel .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes salePapel{from{opacity:0;transform:translateY(80px) scale(.3) rotate(-14deg)}}
+.papel .papelito{margin:0 0 20px;font-size:22px}
+.papelx{position:absolute;top:6px;right:8px;width:36px;height:36px;border:0;background:none;font-size:24px;color:var(--soft)}

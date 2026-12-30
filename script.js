@@ -302,7 +302,9 @@ function confetti(){
    Solo se sacan papelitos de los planes que siguen en el frasco, así no se repiten. */
 {
   const g=document.getElementById("frascoPapeles"),btns=document.getElementById("frascoBtns"),
-        out=document.getElementById("papelito"),acc=document.getElementById("papelAcc");
+        out=document.getElementById("papelito"),acc=document.getElementById("papelAcc"),
+        pop=document.getElementById("papelPop"),card=document.getElementById("papelCard");
+  const cerrarPapel=()=>{pop.hidden=true};
   let estados={};try{estados=JSON.parse(localStorage.getItem("frasco"))||{}}catch(e){}
   const guardar=()=>{try{localStorage.setItem("frasco",JSON.stringify(estados))}catch(e){}};
   let actual=null;
@@ -332,14 +334,19 @@ function confetti(){
       actual=quedan.length?quedan[Math.floor(Math.random()*quedan.length)]:null;
       out.textContent=actual||"No quedan papelitos de este color 💛";
       acc.hidden=!actual;
+      card.style.borderTopColor=c.color;pop.hidden=false;
     };
     btns.append(b);
   });
 
   acc.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     if(b.dataset.estado)estados[actual]=b.dataset.estado;else delete estados[actual];
-    guardar();acc.hidden=true;out.textContent="";dibujar();
+    guardar();cerrarPapel();dibujar();
   });
+  /* Se cierra con la ×, tocando afuera del papelito o con Escape, sin cambiar nada */
+  document.getElementById("papelCerrar").onclick=cerrarPapel;
+  pop.onclick=e=>{if(e.target===pop)cerrarPapel()};
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrarPapel()});
   dibujar();
 }
 }

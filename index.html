@@ -515,17 +515,23 @@
     <path d="M48 96v100" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
   </svg>
   <div class="frascobtns" id="frascoBtns"></div>
-  <p class="papelito" id="papelito" aria-live="polite"></p>
-  <div class="frascobtns" id="papelAcc" hidden>
-    <button class="btn" data-estado="cumplido">✓ Cumplido</button>
-    <button class="btn" data-estado="pendiente">Pendiente</button>
-    <button class="ghost" data-estado="">Volver al frasco</button>
-  </div>
   <div class="frascolistas">
     <div><h3>Pendientes</h3><ul id="listaPendiente"></ul></div>
     <div><h3>Cumplidos</h3><ul id="listaCumplido"></ul></div>
   </div>
 </section>
+
+<div id="papelPop" class="pop" hidden>
+  <div class="papel" id="papelCard" role="dialog" aria-modal="true" aria-label="Papelito del frasco">
+    <button class="papelx" id="papelCerrar" aria-label="Cerrar">×</button>
+    <p class="papelito" id="papelito"></p>
+    <div class="frascobtns" id="papelAcc">
+      <button class="btn" data-estado="cumplido">✓ Cumplido</button>
+      <button class="btn" data-estado="pendiente">Pendiente</button>
+      <button class="ghost" data-estado="">Volver al frasco</button>
+    </div>
+  </div>
+</div>
 
 <script src="datos.js"></script>
 <script src="script.js"></script>
