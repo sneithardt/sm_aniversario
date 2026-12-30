@@ -212,7 +212,7 @@ footer{text-align:center;color:var(--soft);font-family:Caveat,cursive;font-size:
 .frascobtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .frascobtns button{min-height:44px;padding:0 16px;border-radius:22px;border:0;color:#fff;font-weight:700}
 .papelito{min-height:3em;margin:18px auto 0;max-width:340px;font-family:Fraunces,Georgia,serif;font-size:18px}
-.frascolistas{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:420px;margin:24px auto 0;text-align:left}
+.frascolistas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:480px;margin:24px auto 0;text-align:left}
 .frascolistas h3{margin:0 0 6px;font-size:15px}
 .frascolistas ul{margin:0;padding-left:18px;color:var(--soft);font-size:14px}
 .frascolistas li{cursor:pointer;padding:2px 0}

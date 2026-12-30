@@ -516,9 +516,11 @@
   </svg>
   <div class="frascobtns" id="frascoBtns"></div>
   <div class="frascolistas">
-    <div><h3>Pendientes</h3><ul id="listaPendiente"></ul></div>
     <div><h3>Cumplidos</h3><ul id="listaCumplido"></ul></div>
+    <div><h3>Planificados</h3><ul id="listaPlanificado"></ul></div>
+    <div><h3>Pendientes</h3><ul id="listaPendiente"></ul></div>
   </div>
+  <p class="mapnote">Tocá cualquier plan de las listas para pasarlo a otro estado o volverlo al frasco.</p>
 </section>
 
 <div id="papelPop" class="pop" hidden>
@@ -527,6 +529,7 @@
     <p class="papelito" id="papelito"></p>
     <div class="frascobtns" id="papelAcc">
       <button class="btn" data-estado="cumplido">✓ Cumplido</button>
+      <button class="btn" data-estado="planificado">📅 Planificado</button>
       <button class="btn" data-estado="pendiente">Pendiente</button>
       <button class="ghost" data-estado="">Volver al frasco</button>
     </div>

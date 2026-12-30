@@ -298,13 +298,22 @@ function confetti(){
 }
 
 /* ---- Frasco de planes ----
-   Cada plan tiene un estado guardado en el navegador: "cumplido", "pendiente" o nada (= está en el frasco).
+   Cada plan tiene un estado guardado en el navegador: "cumplido", "planificado", "pendiente" o nada (= está en el frasco).
    Solo se sacan papelitos de los planes que siguen en el frasco, así no se repiten. */
 {
   const g=document.getElementById("frascoPapeles"),btns=document.getElementById("frascoBtns"),
         out=document.getElementById("papelito"),acc=document.getElementById("papelAcc"),
         pop=document.getElementById("papelPop"),card=document.getElementById("papelCard");
   const cerrarPapel=()=>{pop.hidden=true};
+  /* Muestra el papelito en el popup, con el color de su categoría */
+  function mostrarPapel(plan,c=DATOS.frasco.find(x=>x.planes.includes(plan))){
+    actual=plan;
+    out.textContent=plan||"No quedan papelitos de este color 💛";
+    acc.hidden=!plan;
+    /* El botón del estado que ya tiene no se muestra: solo las opciones para cambiarlo */
+    acc.querySelectorAll("button").forEach(b=>b.hidden=b.dataset.estado===(estados[plan]||""));
+    card.style.borderTopColor=c.color;pop.hidden=false;
+  }
   let estados={};try{estados=JSON.parse(localStorage.getItem("frasco"))||{}}catch(e){}
   const guardar=()=>{try{localStorage.setItem("frasco",JSON.stringify(estados))}catch(e){}};
   let actual=null;
@@ -317,11 +326,11 @@ function confetti(){
       g.insertAdjacentHTML("beforeend",`<rect x="${x}" y="${y}" width="22" height="12" rx="2" fill="${c.color}" transform="rotate(${r} ${x+11} ${y+6})"/>`);
     }));
     /* Listas de pendientes y cumplidos; tocando uno vuelve al frasco */
-    for(const est of ["pendiente","cumplido"]){
+    for(const est of ["cumplido","planificado","pendiente"]){
       const ul=document.getElementById("lista"+est[0].toUpperCase()+est.slice(1));
       ul.replaceChildren(...Object.keys(estados).filter(p=>estados[p]===est).map(p=>{
         const li=document.createElement("li");
-        li.textContent=p;li.title="Tocá para volverlo al frasco";li.onclick=()=>{delete estados[p];guardar();dibujar()};
+        li.textContent=p;li.title="Tocá para cambiarle el estado";li.onclick=()=>mostrarPapel(p);
         return li;
       }));
     }
@@ -331,10 +340,7 @@ function confetti(){
     const b=document.createElement("button");b.textContent=c.nombre;b.style.background=c.color;
     b.onclick=()=>{
       const quedan=c.planes.filter(p=>!estados[p]);
-      actual=quedan.length?quedan[Math.floor(Math.random()*quedan.length)]:null;
-      out.textContent=actual||"No quedan papelitos de este color 💛";
-      acc.hidden=!actual;
-      card.style.borderTopColor=c.color;pop.hidden=false;
+      mostrarPapel(quedan.length?quedan[Math.floor(Math.random()*quedan.length)]:null,c);
     };
     btns.append(b);
   });
