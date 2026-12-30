@@ -151,7 +151,11 @@ function mostrarPoema(m){
     ?Object.assign(document.createElement("video"),{src,controls:true,playsInline:true,preload:"metadata"})
     :Object.assign(document.createElement("img"),{src,alt:"",loading:"lazy"})));
   tira.hidden=m.fotos.length===0;tira.scrollLeft=0;
-  document.getElementById("cartaPoema").textContent=m.poema;
+  /* El poema; si tiene la marca [foto], ahí se mete la imagen de m.fotoPoema */
+  const [antes,despues]=m.poema.split("[foto]");
+  const poema=document.getElementById("cartaPoema");
+  poema.replaceChildren(antes.trimEnd());
+  if(despues!==undefined)poema.append(Object.assign(document.createElement("img"),{src:m.fotoPoema,alt:"",className:"fotoPoema"}),despues.trimStart());
   const c=document.getElementById("cartaCancion");c.hidden=!m.cancion;if(m.cancion)c.href=m.cancion;
 }
 function abrirMes(n){

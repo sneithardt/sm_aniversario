@@ -357,9 +357,15 @@ seguir eligiéndonos a los dos.`,
       titulo: "Octubre 💚",
       pregunta: "",
       respuesta: "",
-      fotos: [],
+      fotos: [
+        "fotos/octubre-1.jpg", "fotos/octubre-2.jpg", "fotos/octubre-3.jpg", "fotos/octubre-4.jpg",
+        "fotos/octubre-5.jpg", "fotos/octubre-6.jpg", "fotos/octubre-7.jpg", "fotos/octubre-8.jpg",
+        "fotos/octubre-9.jpg", "fotos/octubre-10.jpg", "fotos/octubre-11.jpg",
+      ],
+      fotoPoema: "fotos/octubre-foto.jpg",   // aparece donde dice [foto] en el poema
       cancion: "",
       poema: `Cuando miro esta foto,
+[foto]
 me pasan mil cosas por la cabeza,
 pero hay algo que siempre vuelve:
 qué loco haber deseado tanto un amor
