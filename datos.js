@@ -514,9 +514,9 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
   /* Frasco de planes 2027: 4 colores, de los planes más tranqui a los más subidos de tono.
      Para agregar un plan, escribilo entre comillas dentro de "planes", separado por comas. */
   frasco: [
-    { nombre: "Tranqui", color: "#7fb3d5", planes: [] },
-    { nombre: "Salida", color: "#f2c14e", planes: [] },
-    { nombre: "Aventura", color: "#f08a4b", planes: [] },
-    { nombre: "Subido de tono", color: "#c8102e", planes: [] },
+    { nombre: "Tranqui", color: "#7fb3d5", planes: ["Ir a conocer un bar nuevo", "Ir a cenar a un restaurante nuevo", "Ir a merendar a un café nuevo"] },
+    { nombre: "Salida", color: "#f2c14e", planes: ["Solomun juntos", "Massano juntos"] },
+    { nombre: "Aventura", color: "#f08a4b", planes: ["Escapada a Tandil", "Escapada a la costa"] },
+    { nombre: "Subido de tono", color: "#c8102e", planes: ["Comprarnos un autito", "Mudarnos juntos", "Sacar un pasaje de avión"] },
   ],
 };

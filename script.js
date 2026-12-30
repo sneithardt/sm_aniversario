@@ -297,18 +297,49 @@ function confetti(){
   setTimeout(()=>box.innerHTML="",4000);
 }
 
-/* ---- Frasco de planes: un papelito de colores por cada plan (o 5 de muestra si todavía no hay) ---- */
+/* ---- Frasco de planes ----
+   Cada plan tiene un estado guardado en el navegador: "cumplido", "pendiente" o nada (= está en el frasco).
+   Solo se sacan papelitos de los planes que siguen en el frasco, así no se repiten. */
 {
-  const g=document.getElementById("frascoPapeles"),btns=document.getElementById("frascoBtns"),out=document.getElementById("papelito");
-  let n=0;
-  DATOS.frasco.forEach(c=>{
-    for(let k=0;k<Math.max(5,c.planes.length);k++,n++){
-      const x=44+(n*37)%104,y=206-Math.floor(n/4)*9,r=(n*53)%60-30;
+  const g=document.getElementById("frascoPapeles"),btns=document.getElementById("frascoBtns"),
+        out=document.getElementById("papelito"),acc=document.getElementById("papelAcc");
+  let estados={};try{estados=JSON.parse(localStorage.getItem("frasco"))||{}}catch(e){}
+  const guardar=()=>{try{localStorage.setItem("frasco",JSON.stringify(estados))}catch(e){}};
+  let actual=null;
+
+  function dibujar(){
+    /* Papelitos: uno por cada plan que sigue en el frasco */
+    let n=0;g.innerHTML="";
+    DATOS.frasco.forEach(c=>c.planes.filter(p=>!estados[p]).forEach(()=>{
+      const x=44+(n*37)%104,y=206-Math.floor(n/4)*9,r=(n*53)%60-30;n++;
       g.insertAdjacentHTML("beforeend",`<rect x="${x}" y="${y}" width="22" height="12" rx="2" fill="${c.color}" transform="rotate(${r} ${x+11} ${y+6})"/>`);
+    }));
+    /* Listas de pendientes y cumplidos; tocando uno vuelve al frasco */
+    for(const est of ["pendiente","cumplido"]){
+      const ul=document.getElementById("lista"+est[0].toUpperCase()+est.slice(1));
+      ul.replaceChildren(...Object.keys(estados).filter(p=>estados[p]===est).map(p=>{
+        const li=document.createElement("li");
+        li.textContent=p;li.title="Tocá para volverlo al frasco";li.onclick=()=>{delete estados[p];guardar();dibujar()};
+        return li;
+      }));
     }
+  }
+
+  DATOS.frasco.forEach(c=>{
     const b=document.createElement("button");b.textContent=c.nombre;b.style.background=c.color;
-    b.onclick=()=>{out.textContent=c.planes.length?c.planes[Math.floor(Math.random()*c.planes.length)]:"Todavía no hay papelitos de este color. Los armamos juntos 💛"};
+    b.onclick=()=>{
+      const quedan=c.planes.filter(p=>!estados[p]);
+      actual=quedan.length?quedan[Math.floor(Math.random()*quedan.length)]:null;
+      out.textContent=actual||"No quedan papelitos de este color 💛";
+      acc.hidden=!actual;
+    };
     btns.append(b);
   });
+
+  acc.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    if(b.dataset.estado)estados[actual]=b.dataset.estado;else delete estados[actual];
+    guardar();acc.hidden=true;out.textContent="";dibujar();
+  });
+  dibujar();
 }
 }
