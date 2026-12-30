@@ -287,6 +287,36 @@ sos vos.
 Y qué lindo que seas vos.`,
     },
     {
+      mes: 8,
+      titulo: "Agosto 💗",
+      pregunta: "",
+      respuesta: "",
+      fotos: [
+        "fotos/agosto-1.jpg", "fotos/agosto-2.jpg", "fotos/agosto-video.mp4",
+        "fotos/agosto-3.jpg", "fotos/agosto-4.jpg", "fotos/agosto-5.jpg",
+      ],
+      cancion: "",
+      poema: `Me encanta verte formar parte de mi mundo,
+compartir con vos a las personas que quiero
+y descubrir que cada vez son más
+los momentos de mi vida
+en los que quiero tenerte cerca.
+
+Porque si hay algo que tengo claro,
+es que no solo quiero compartir mi vida con vos,
+quiero compartirte también
+todo lo lindo que hay en ella.
+
+Y qué lindo imaginar
+que algún día nuestros mundos
+se conviertan en uno,
+que podamos construir nuestro propio hogar,
+llenarlo de risas, de historias y de amor,
+y compartir con nuestra familia
+todo eso que hoy aprendemos
+a construir entre nosotros.`,
+    },
+    {
       mes: 9,
       titulo: "Septiembre 💜",
       pregunta: "",
