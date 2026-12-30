@@ -115,7 +115,15 @@ tabs.forEach(t=>t.onclick=()=>{tabs.forEach(b=>{const on=b===t;b.setAttribute("a
 /* ---- Guardado compartido ----
    En claude.ai, "db" guarda datos que ven todos los que abren la página (con sesión iniciada).
    Si no está disponible (sin sesión, o abriendo el archivo local), dbP da null y todo queda en este navegador. */
-const dbP=(window.claude&&window.claude.use)?window.claude.use("db").catch(()=>null):Promise.resolve(null);
+/* window.claude puede llegar un poco después de que arranca el script: lo esperamos hasta 10 segundos */
+const dbP=new Promise(res=>{
+  let espera=0;
+  (function buscar(){
+    if(window.claude&&window.claude.use)return res(window.claude.use("db").catch(()=>null));
+    if((espera+=200)>10000)return res(null);
+    setTimeout(buscar,200);
+  })();
+});
 
 const herTop=DATOS.topSofi;
 const mine=document.getElementById("mine"),duo=document.getElementById("duo"),turn=document.getElementById("turn");
