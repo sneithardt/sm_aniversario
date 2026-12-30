@@ -159,6 +159,38 @@ Dejame acurrucarme la vida entera en vos
 y prometo que jamás te va a faltar mi amor.`,
     },
     {
+      mes: 4,
+      titulo: "Abril ♥️",
+      pregunta: "",
+      respuesta: "",
+      fotos: ["fotos/abril-1.jpg", "fotos/abril-2.jpg", "fotos/abril-3.jpg", "fotos/abril-4.jpg", "fotos/abril-5.jpg", "fotos/abril-6.jpg", "fotos/abril-7.jpg", "fotos/abril-8.jpg", "fotos/abril-9.jpg", "fotos/abril-10.jpg", "fotos/abril-11.jpg"],
+      cancion: "",
+      poema: `Un año de aquel 12/04 que nos vino a cambiar los planes,
+esos planes que quizás siempre estuvieron ahí
+y nosotros todavía no lo sabíamos.
+
+Me encuentro amando al de la sonrisita hermosa,
+carita linda y ojitos brillantes,
+ese que aquel día intentó conquistarme
+y que hoy me tiene como su reina,
+completamente enamorada de mi rey.
+
+Agradezco a la vida por cruzarte en mi camino
+y por volver a cruzarnos una segunda vez.
+Agradezco a la vida por ser perseverante con nosotros,
+por darnos otra oportunidad de encontrarnos
+y permitirnos construir todo esto.
+
+Le digo a la vida que tenga paciencia,
+que espere a ver todo lo que vamos a construir juntos.
+Le digo que disfrute de todo lo lindo que se nos viene por delante.
+
+Le pido a la vida que me permita pasarla completa con vos,
+que nos regale alegrías y nos dé fuerzas en los momentos difíciles,
+pero, sobre todo,
+que nunca nos falte la compañía del otro.`,
+    },
+    {
       mes: 9,
       titulo: "Septiembre 💜",
       pregunta: "",
