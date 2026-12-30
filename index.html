@@ -224,23 +224,45 @@
 
   <div id="pBA" class="panel">
     <div class="mapbox">
-      <svg viewBox="0 0 360 250" role="img" aria-label="Mapa ilustrado de Buenos Aires con nuestros lugares">
-        <rect width="360" height="250" fill="var(--bg)"/>
-        <path d="M210 0H360V250H330C300 200 270 150 250 100 235 60 220 30 210 0Z" fill="#9cc3e6" opacity=".55"/>
-        <text x="300" y="215" fill="var(--blue)" font-size="12" opacity=".8">Río de la Plata</text>
-        <path d="M205 0C218 34 232 66 246 104 262 148 290 196 322 250" fill="none" stroke="var(--line)" stroke-width="7" stroke-linecap="round"/>
-        <text x="182" y="186" fill="var(--soft)" font-size="11" transform="rotate(-62 182 186)">Costanera Norte</text>
-        <circle cx="96" cy="78" r="46" fill="var(--line)" opacity=".5"/>
-        <text x="62" y="140" fill="var(--soft)" font-size="12">Belgrano</text>
-        <g><path d="M96 74c0-9 6-15 13-15s13 6 13 15c0 10-13 22-13 22S96 84 96 74z" transform="translate(-13 -6)" fill="var(--gold)"/><text x="96" y="72" text-anchor="middle" fill="#fff" font-size="12">3</text></g>
-        <g><path d="M0 0c0-9 6-15 13-15s13 6 13 15c0 10-13 22-13 22S0 10 0 0z" transform="translate(239 132)" fill="var(--blue)"/><text x="252" y="137" text-anchor="middle" fill="#fff" font-size="12">1</text></g>
-        <g><path d="M0 0c0-9 6-15 13-15s13 6 13 15c0 10-13 22-13 22S0 10 0 0z" transform="translate(268 168)" fill="var(--blue)"/><text x="281" y="173" text-anchor="middle" fill="#fff" font-size="12">2</text></g>
+      <svg viewBox="0 0 380 390" role="img" aria-label="Mapa ilustrado de Buenos Aires con nuestros lugares">
+        <rect width="380" height="390" fill="var(--bg)"/>
+        <path d="M145 0 156 24 181 39 261 98 310 138 350 167 367 236 380 250 380 0Z" fill="#9cc3e6" opacity=".55"/>
+        <path d="M50 61 50 265 164 374 261 315 326 285 367 236 350 167 310 138 261 98 181 39 156 24 100 45Z" fill="var(--line)" opacity=".45" stroke="var(--line)" stroke-width="2"/>
+        <text x="330" y="70" fill="var(--blue)" font-size="12" opacity=".8" text-anchor="middle">Río de</text>
+        <text x="330" y="85" fill="var(--blue)" font-size="12" opacity=".8" text-anchor="middle">la Plata</text>
+        <text x="13" y="172" fill="var(--soft)" font-size="10" text-anchor="middle">zona</text>
+        <text x="13" y="183" fill="var(--soft)" font-size="10" text-anchor="middle">oeste</text>
+        <path d="M24 150H44" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <g font-size="11" text-anchor="middle" fill="#fff">
+          <circle cx="251" cy="96" r="11" fill="var(--blue)"/><text x="251" y="100">1</text>
+          <circle cx="229" cy="78" r="11" fill="var(--blue)"/><text x="229" y="82">2</text>
+          <circle cx="88" cy="203" r="11" fill="var(--ink)"/><text x="88" y="207">3</text>
+          <circle cx="171" cy="93" r="11" fill="var(--gold)"/><text x="171" y="97">4</text>
+          <circle cx="13" cy="150" r="11" fill="var(--blue)"/><text x="13" y="154">5</text>
+          <circle cx="79" cy="169" r="11" fill="var(--gold)"/><text x="79" y="173">6</text>
+          <circle cx="190" cy="53" r="11" fill="#c8102e"/><text x="190" y="57">7</text>
+          <circle cx="275" cy="114" r="11" fill="#c8102e"/><text x="275" y="118">8</text>
+          <circle cx="116" cy="173" r="11" fill="var(--gold)"/><text x="116" y="177">9</text>
+          <circle cx="151" cy="350" r="11" fill="#c8102e"/><text x="151" y="354">10</text>
+          <circle cx="318" cy="237" r="11" fill="var(--blue)"/><text x="318" y="241">11</text>
+          <circle cx="202" cy="234" r="11" fill="var(--ink)"/><text x="202" y="238">12</text>
+        </g>
       </svg>
     </div>
+    <p class="mapnote">Azul: nuestra historia · Dorado: roles de canela · Rojo: fiestas · Negro: nuestras casas</p>
     <ol class="stops">
       <li><b class="n" style="background:var(--blue)">1</b><div>Morocco, Costanera Norte<span>12 de abril de 2025 · donde nos conocimos</span></div></li>
-      <li><b class="n" style="background:var(--blue)">2</b><div>The Bow, Costanera Norte<span>25 de octubre de 2025 · el reencuentro</span></div></li>
-      <li><b class="n">3</b><div>Melaza, Belgrano<span>22 de noviembre de 2025 · nuestro primer rol de canela</span></div></li>
+      <li><b class="n" style="background:var(--blue)">2</b><div>The Bow, Costanera Norte<span>25 de octubre de 2025 · el reencuentro. Y el 1 de mayo, la playita con amigos</span></div></li>
+      <li><b class="n" style="background:var(--ink)">3</b><div>Tu casa, Monte Castro<span>15 de noviembre de 2025 · nuestra primera cita</span></div></li>
+      <li><b class="n" style="background:var(--gold)">4</b><div>Melaza, Belgrano<span>22 de noviembre de 2025 · el primer rol de canela</span></div></li>
+      <li><b class="n" style="background:var(--blue)">5</b><div>La quinta, zona oeste<span>1 de enero de 2026 · un golazo</span></div></li>
+      <li><b class="n" style="background:var(--gold)">6</b><div>Meridiano, Devoto<span>17 de enero de 2026 · meriendita</span></div></li>
+      <li><b class="n" style="background:#c8102e">7</b><div>Cattaneo, Ciudad Universitaria<span>11 de abril de 2026 · aniversario de conocernos</span></div></li>
+      <li><b class="n" style="background:#c8102e">8</b><div>Mandarine Park<span>5 de octubre de 2026 · Miss Monique</span></div></li>
+      <li><b class="n" style="background:var(--gold)">9</b><div>Bien Être Café, Villa del Parque<span>10 de octubre de 2026 · meriendita</span></div></li>
+      <li><b class="n" style="background:#c8102e">10</b><div>Autódromo de Buenos Aires<span>28 de noviembre de 2026 · Guy J</span></div></li>
+      <li><b class="n" style="background:var(--blue)">11</b><div>La Bombonera<span>Boca, juntos</span></div></li>
+      <li><b class="n" style="background:var(--ink)">12</b><div>Mi casa, Parque Chacabuco</div></li>
     </ol>
     <p class="mapnote">Mapa ilustrado, no está a escala.</p>
   </div>
