@@ -112,6 +112,11 @@ document.querySelectorAll("[data-galeria]").forEach(b=>b.onclick=()=>abrirGaleri
 const tabs=[...document.querySelectorAll(".tabs button[data-p]")];
 tabs.forEach(t=>t.onclick=()=>{tabs.forEach(b=>{const on=b===t;b.setAttribute("aria-selected",on);document.getElementById(b.dataset.p).hidden=!on})});
 
+/* ---- Guardado compartido ----
+   En claude.ai, "db" guarda datos que ven todos los que abren la página (con sesión iniciada).
+   Si no está disponible (sin sesión, o abriendo el archivo local), dbP da null y todo queda en este navegador. */
+const dbP=(window.claude&&window.claude.use)?window.claude.use("db").catch(()=>null):Promise.resolve(null);
+
 const herTop=DATOS.topSofi;
 const mine=document.getElementById("mine"),duo=document.getElementById("duo"),turn=document.getElementById("turn");
 mine.innerHTML=Array.from({length:10},(_,i)=>`<li><input aria-label="Momento ${i+1}" placeholder="Momento ${i+1}"></li>`).join("");
@@ -126,9 +131,14 @@ document.getElementById("reveal").onclick=()=>{
   const vals=inputs.map(i=>i.value.trim());const missing=vals.filter(v=>!v).length;
   if(missing){document.getElementById("topmsg").textContent=`Te ${missing===1?"falta 1 momento":"faltan "+missing+" momentos"}.`;return}
   try{localStorage.setItem("top10",JSON.stringify(vals))}catch(e){}
+  dbP.then(db=>db&&db.doc("top10/mati").set({lista:vals})).catch(()=>{});
   showDuo(vals);
 };
-document.getElementById("demo").onclick=()=>inputs.forEach((i,n)=>{if(!i.value)i.value=`Momento de ejemplo ${n+1}`});
+/* La lista de Mati guardada para los dos: si ya existe, se muestra apenas llega */
+dbP.then(db=>db&&db.doc("top10/mati").onSnapshot(snap=>{
+  if(!snap.exists)return;
+  const lista=snap.data().lista;lista.forEach((v,i)=>inputs[i].value=v);showDuo(lista);
+},()=>{}));
 document.getElementById("edit").onclick=()=>{duo.hidden=true;turn.hidden=false};
 
 /* ---- Los 12 meses ---- */
@@ -361,10 +371,15 @@ function confetti(){
     else mostrarPapel(null,{color:"var(--gold)"});
   };
 
+  /* Cada plan es un documento "frasco/<id>"; el id sale del texto: "Escapada a Tandil" → "escapada-a-tandil" */
+  const idPlan=p=>p.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   const cambiar=est=>{
-    if(est)estados[actual]=est;else delete estados[actual];
-    if(est!=="planificado")delete fechas[actual];
+    const plan=actual;
+    if(est)estados[plan]=est;else delete estados[plan];
+    if(est!=="planificado")delete fechas[plan];
     guardar();cerrarPapel();dibujar();
+    dbP.then(db=>{if(!db)return;const ref=db.doc("frasco/"+idPlan(plan));
+      return est?ref.set({plan,estado:est,fecha:fechas[plan]||""}):ref.delete()}).catch(()=>{});
   };
   acc.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     /* Planificado primero pide la fecha */
@@ -380,5 +395,12 @@ function confetti(){
   pop.onclick=e=>{if(e.target===pop)cerrarPapel()};
   document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrarPapel()});
   dibujar();
+  /* Lo guardado para los dos manda: cuando llega, reemplaza lo de este navegador */
+  dbP.then(db=>db&&db.collection("frasco").onSnapshot(snap=>{
+    if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+    estados={};fechas={};
+    snap.docs.forEach(d=>{const x=d.data();if(x.estado){estados[x.plan]=x.estado;if(x.fecha)fechas[x.plan]=x.fecha}});
+    guardar();dibujar();
+  },()=>{}));
 }
 }
