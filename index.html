@@ -219,7 +219,7 @@
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-p="pBA">Buenos Aires</button>
     <button role="tab" aria-selected="false" data-p="pSur">El sur</button>
-    <button role="tab" aria-selected="false" disabled>Brasil · pronto</button>
+    <button role="tab" aria-selected="false" data-p="pBr">Brasil</button>
   </div>
 
   <div id="pBA" class="panel">
@@ -278,6 +278,42 @@
       <li><b class="n">✦</b><div>Bariloche<span>El cierre del viaje</span></div></li>
     </ol>
     <p class="mapnote">Recorrido ilustrado, no está a escala.</p>
+  </div>
+  <div id="pBr" class="panel" hidden>
+    <div class="mapbox">
+      <svg viewBox="0 0 360 330" role="img" aria-label="Mapa ilustrado de la costa de Pernambuco con nuestros lugares">
+        <rect width="360" height="330" fill="var(--bg)"/>
+        <path d="M250 0C246 40 238 70 236 100 232 140 222 170 216 200 210 240 196 280 186 330H360V0Z" fill="#9cc3e6" opacity=".55"/>
+        <text x="300" y="150" fill="var(--blue)" font-size="12" opacity=".8" text-anchor="middle">Océano</text>
+        <text x="300" y="165" fill="var(--blue)" font-size="12" opacity=".8" text-anchor="middle">Atlántico</text>
+        <path d="M236 42 226 78 206 170 200 198 193 226 170 292" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/>
+        <g font-size="12" text-anchor="middle" fill="#fff">
+          <circle cx="236" cy="42" r="12" fill="var(--blue)"/><text x="236" y="46">1</text>
+          <circle cx="226" cy="78" r="12" fill="var(--blue)"/><text x="226" y="82">2</text>
+          <circle cx="206" cy="170" r="12" fill="var(--blue)"/><text x="206" y="174">3</text>
+          <circle cx="200" cy="198" r="12" fill="var(--blue)"/><text x="200" y="202">4</text>
+          <circle cx="193" cy="226" r="12" fill="var(--blue)"/><text x="193" y="230">5</text>
+          <circle cx="170" cy="292" r="12" fill="var(--blue)"/><text x="170" y="296">6</text>
+        </g>
+        <g font-size="11" text-anchor="end" fill="var(--soft)">
+          <text x="216" y="46">Olinda</text>
+          <text x="206" y="82">Recife</text>
+          <text x="186" y="174">Muro Alto</text>
+          <text x="180" y="202">Cupe</text>
+          <text x="173" y="230">Porto de Galinhas</text>
+          <text x="150" y="296">Tamandaré</text>
+        </g>
+      </svg>
+    </div>
+    <ol class="stops">
+      <li><b class="n" style="background:var(--blue)">1</b><div>Olinda</div></li>
+      <li><b class="n" style="background:var(--blue)">2</b><div>Recife</div></li>
+      <li><b class="n" style="background:var(--blue)">3</b><div>Muro Alto</div></li>
+      <li><b class="n" style="background:var(--blue)">4</b><div>Cupe</div></li>
+      <li><b class="n" style="background:var(--blue)">5</b><div>Porto de Galinhas<span>Navidad en la playa, en Maracaípe</span></div></li>
+      <li><b class="n" style="background:var(--blue)">6</b><div>Tamandaré</div></li>
+    </ol>
+    <p class="mapnote">Diciembre de 2026. Mapa ilustrado, no está a escala.</p>
   </div>
 </section>
 
