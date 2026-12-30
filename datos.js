@@ -191,6 +191,19 @@ pero, sobre todo,
 que nunca nos falte la compañía del otro.`,
     },
     {
+      mes: 5,
+      titulo: "Mayo 🩵",
+      pregunta: "",
+      respuesta: "",
+      fotos: [],
+      cancion: "",
+      poema: `«Donde no hago pie» — Camila Orsi (120)
+
+Esta poesía no la escribí yo, claramente, porque nuestro primer beso no tuvo nada de tímido 😂
+
+Pero cada vez que la leo me hace acordar a nosotros, a aquel 12 de abril y a esa primera vez en la que, sin saberlo, empezaba nuestro para siempre.`,
+    },
+    {
       mes: 7,
       titulo: "Julio 🩶",
       pregunta: "",
