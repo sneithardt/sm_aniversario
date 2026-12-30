@@ -89,7 +89,7 @@ function abrirGaleria(nombre){
   const fotos=DATOS[nombre];
   pista.replaceChildren(...fotos.map((f,i)=>{
     const d=document.createElement("div");d.className="galfoto";
-    const media=f.foto?Object.assign(document.createElement("img"),{src:f.foto,alt:f.nota||""}):Object.assign(document.createElement("div"),{className:"vacia",textContent:`Foto ${i+1}`});
+    const media=f.foto?Object.assign(document.createElement("img"),{src:f.foto,alt:f.nota||""}):Object.assign(document.createElement("div"),{className:"vacia",textContent:f.icono||`Foto ${i+1}`});
     /* Título: la nota, o si no hay, el lugar. Abajo: fecha y lugar (si el lugar no se usó de título). */
     const t=document.createElement("b");t.textContent=f.nota||f.lugar||`#${i+1}`;
     const s=document.createElement("span");s.textContent=[f.fecha,f.nota?f.lugar:""].filter(Boolean).join(" · ");
