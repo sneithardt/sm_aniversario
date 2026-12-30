@@ -485,7 +485,7 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
     { foto: "fotos/flor-6.jpg", fecha: "23/04/2026", lugar: "", nota: "" },
     { foto: "fotos/flor-7.jpg", fecha: "31/05/2026", lugar: "", nota: "" },
     { foto: "fotos/flor-8.jpg", fecha: "12/09/2026", lugar: "", nota: "Mi cumpleaños: 12 rosas, como el día que nos conocimos" },
-    { foto: "", icono: "🌹", fecha: "", lugar: "", nota: "Y 2 rosas que me regalaste solitas, sin foto" },
+    { foto: "", icono: "🌹🌹", fecha: "", lugar: "", nota: "Y 2 rosas que me regalaste solitas, sin foto" },
   ],
   fiestas: [
     { foto: "fotos/fiesta-1.jpg", fecha: "01/01/2026", lugar: "Quinta en zona oeste", nota: "Fin de año" },
