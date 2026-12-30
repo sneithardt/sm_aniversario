@@ -437,6 +437,7 @@ Incluso cuando todo se pone un poquito gris, vos alumbras como el solcito calien
         "fotos/diciembre-5.jpg", "fotos/diciembre-6.jpg", "fotos/diciembre-7.jpg", "fotos/diciembre-8.jpg",
         "fotos/diciembre-9.jpg", "fotos/diciembre-10.jpg", "fotos/diciembre-11.jpg", "fotos/diciembre-12.jpg",
         "fotos/diciembre-13.jpg", "fotos/diciembre-14.jpg", "fotos/diciembre-15.jpg", "fotos/diciembre-16.jpg", "fotos/diciembre-17.jpg",
+        "fotos/diciembre-18.jpg", "fotos/diciembre-19.jpg", "fotos/diciembre-20.jpg",
       ],
       cancion: "",
       poema: `Último mes del año y también de nuestro primer año,
