@@ -299,24 +299,29 @@ function confetti(){
 
 /* ---- Frasco de planes ----
    Cada plan tiene un estado guardado en el navegador: "cumplido", "planificado", "pendiente" o nada (= está en el frasco).
-   Solo se sacan papelitos de los planes que siguen en el frasco, así no se repiten. */
+   Los planificados además guardan su fecha. Solo se sacan papelitos de los que siguen en el frasco, así no se repiten. */
 {
   const g=document.getElementById("frascoPapeles"),btns=document.getElementById("frascoBtns"),
         out=document.getElementById("papelito"),acc=document.getElementById("papelAcc"),
-        pop=document.getElementById("papelPop"),card=document.getElementById("papelCard");
+        pop=document.getElementById("papelPop"),card=document.getElementById("papelCard"),
+        fechaBox=document.getElementById("fechaBox"),fechaPlan=document.getElementById("fechaPlan");
+  let estados={},fechas={},actual=null;
+  try{estados=JSON.parse(localStorage.getItem("frasco"))||{};fechas=JSON.parse(localStorage.getItem("frascoFechas"))||{}}catch(e){}
+  const guardar=()=>{try{localStorage.setItem("frasco",JSON.stringify(estados));localStorage.setItem("frascoFechas",JSON.stringify(fechas))}catch(e){}};
+  /* "2027-02-14" → "14/02/2027" */
+  const dmy=f=>f.split("-").reverse().join("/");
   const cerrarPapel=()=>{pop.hidden=true};
+
   /* Muestra el papelito en el popup, con el color de su categoría */
   function mostrarPapel(plan,c=DATOS.frasco.find(x=>x.planes.includes(plan))){
     actual=plan;
     out.textContent=plan||"No quedan papelitos de este color 💛";
-    acc.hidden=!plan;
-    /* El botón del estado que ya tiene no se muestra: solo las opciones para cambiarlo */
-    acc.querySelectorAll("button").forEach(b=>b.hidden=b.dataset.estado===(estados[plan]||""));
+    if(plan&&fechas[plan]&&estados[plan]==="planificado")out.textContent+=` · ${dmy(fechas[plan])}`;
+    acc.hidden=!plan;fechaBox.hidden=true;
+    /* Se ocultan las opciones que no cambian nada. "Planificado" siempre está, para poder cambiar la fecha. */
+    acc.querySelectorAll("button").forEach(b=>b.hidden=b.dataset.estado!=="planificado"&&b.dataset.estado===(estados[plan]||""));
     card.style.borderTopColor=c.color;pop.hidden=false;
   }
-  let estados={};try{estados=JSON.parse(localStorage.getItem("frasco"))||{}}catch(e){}
-  const guardar=()=>{try{localStorage.setItem("frasco",JSON.stringify(estados))}catch(e){}};
-  let actual=null;
 
   function dibujar(){
     /* Papelitos: uno por cada plan que sigue en el frasco */
@@ -325,12 +330,15 @@ function confetti(){
       const x=44+(n*37)%104,y=206-Math.floor(n/4)*9,r=(n*53)%60-30;n++;
       g.insertAdjacentHTML("beforeend",`<rect x="${x}" y="${y}" width="22" height="12" rx="2" fill="${c.color}" transform="rotate(${r} ${x+11} ${y+6})"/>`);
     }));
-    /* Listas de pendientes y cumplidos; tocando uno vuelve al frasco */
+    /* Las tres listas; tocando un plan se abre su papelito para cambiarle el estado */
     for(const est of ["cumplido","planificado","pendiente"]){
       const ul=document.getElementById("lista"+est[0].toUpperCase()+est.slice(1));
-      ul.replaceChildren(...Object.keys(estados).filter(p=>estados[p]===est).map(p=>{
+      let planes=Object.keys(estados).filter(p=>estados[p]===est);
+      if(est==="planificado")planes.sort((x,y)=>(fechas[x]||"9").localeCompare(fechas[y]||"9"));  /* por fecha, sin fecha al final */
+      ul.replaceChildren(...planes.map(p=>{
         const li=document.createElement("li");
-        li.textContent=p;li.title="Tocá para cambiarle el estado";li.onclick=()=>mostrarPapel(p);
+        li.textContent=est==="planificado"&&fechas[p]?`${p} · ${dmy(fechas[p])}`:p;
+        li.title="Tocá para cambiarle el estado";li.onclick=()=>mostrarPapel(p);
         return li;
       }));
     }
@@ -345,10 +353,20 @@ function confetti(){
     btns.append(b);
   });
 
-  acc.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    if(b.dataset.estado)estados[actual]=b.dataset.estado;else delete estados[actual];
+  const cambiar=est=>{
+    if(est)estados[actual]=est;else delete estados[actual];
+    if(est!=="planificado")delete fechas[actual];
     guardar();cerrarPapel();dibujar();
+  };
+  acc.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    /* Planificado primero pide la fecha */
+    if(b.dataset.estado==="planificado"){fechaPlan.value=fechas[actual]||"";fechaBox.hidden=false;fechaPlan.focus();return}
+    cambiar(b.dataset.estado);
   });
+  document.getElementById("fechaOk").onclick=()=>{
+    if(fechaPlan.value)fechas[actual]=fechaPlan.value;else delete fechas[actual];
+    cambiar("planificado");
+  };
   /* Se cierra con la ×, tocando afuera del papelito o con Escape, sin cambiar nada */
   document.getElementById("papelCerrar").onclick=cerrarPapel;
   pop.onclick=e=>{if(e.target===pop)cerrarPapel()};

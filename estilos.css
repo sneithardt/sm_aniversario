@@ -224,3 +224,5 @@ footer{text-align:center;color:var(--soft);font-family:Caveat,cursive;font-size:
 @keyframes salePapel{from{opacity:0;transform:translateY(80px) scale(.3) rotate(-14deg)}}
 .papel .papelito{margin:0 0 20px;font-size:22px}
 .papelx{position:absolute;top:6px;right:8px;width:36px;height:36px;border:0;background:none;font-size:24px;color:var(--soft)}
+.fechabox{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.fechabox input{min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
