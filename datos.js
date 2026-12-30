@@ -200,11 +200,15 @@ que nunca nos falte la compañía del otro.`,
         "fotos/mayo-6.jpg", "fotos/mayo-7.jpg", "fotos/mayo-8.jpg", "fotos/mayo-9.jpg", "fotos/mayo-10.jpg",
       ],
       cancion: "",
-      poema: `«Donde no hago pie» — Camila Orsi (120)
+      poema: `Este mes no te escribí un poema.
 
-Esta poesía no la escribí yo, claramente, porque nuestro primer beso no tuvo nada de tímido 😂
+Pero hay uno que me gustaría que leas: la página 120 de «Donde no hago pie», de Camila Orsi.
 
-Pero cada vez que la leo me hace acordar a nosotros, a aquel 12 de abril y a esa primera vez en la que, sin saberlo, empezaba nuestro para siempre.`,
+No lo escribí yo, claramente, porque nuestro primer beso no tuvo nada de tímido 😂
+
+Pero cada vez que lo leo me hace acordar a nosotros, a todo lo que fuimos viviendo, a aquel 12 de abril y a esa primera vez en la que, sin saberlo, empezaba nuestro para siempre.
+
+Así que este te lo debo: cuando quieras, te lo leo yo.`,
     },
     {
       mes: 7,
