@@ -205,3 +205,10 @@ footer{text-align:center;color:var(--soft);font-family:Caveat,cursive;font-size:
 .galfoto span{color:#d9c9cf;font-size:15px}
 .galnav{display:flex;justify-content:center;align-items:center;gap:18px;padding:12px 0 22px;color:#d9c9cf;font-variant-numeric:tabular-nums}
 .galnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgb(255 255 255 / .3);background:rgb(255 255 255 / .08);color:#fff;font-size:20px}
+
+/* Frasco de planes */
+#frasco{text-align:center}
+.jar{width:min(60vw,220px);display:block;margin:0 auto 18px}
+.frascobtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.frascobtns button{min-height:44px;padding:0 16px;border-radius:22px;border:0;color:#fff;font-weight:700}
+.papelito{min-height:3em;margin:18px auto 0;max-width:340px;font-family:Fraunces,Georgia,serif;font-size:18px}

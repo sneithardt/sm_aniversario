@@ -296,4 +296,19 @@ function confetti(){
   box.innerHTML=Array.from({length:80},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*1.5}s"></i>`).join("");
   setTimeout(()=>box.innerHTML="",4000);
 }
+
+/* ---- Frasco de planes: un papelito de colores por cada plan (o 5 de muestra si todavía no hay) ---- */
+{
+  const g=document.getElementById("frascoPapeles"),btns=document.getElementById("frascoBtns"),out=document.getElementById("papelito");
+  let n=0;
+  DATOS.frasco.forEach(c=>{
+    for(let k=0;k<Math.max(5,c.planes.length);k++,n++){
+      const x=44+(n*37)%104,y=206-Math.floor(n/4)*9,r=(n*53)%60-30;
+      g.insertAdjacentHTML("beforeend",`<rect x="${x}" y="${y}" width="22" height="12" rx="2" fill="${c.color}" transform="rotate(${r} ${x+11} ${y+6})"/>`);
+    }
+    const b=document.createElement("button");b.textContent=c.nombre;b.style.background=c.color;
+    b.onclick=()=>{out.textContent=c.planes.length?c.planes[Math.floor(Math.random()*c.planes.length)]:"Todavía no hay papelitos de este color. Los armamos juntos 💛"};
+    btns.append(b);
+  });
+}
 }

@@ -511,4 +511,12 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
     "Conocer a tu familia",
     "Brasil",
   ],
+  /* Frasco de planes 2027: 4 colores, de los planes más tranqui a los más subidos de tono.
+     Para agregar un plan, escribilo entre comillas dentro de "planes", separado por comas. */
+  frasco: [
+    { nombre: "Tranqui", color: "#7fb3d5", planes: [] },
+    { nombre: "Salida", color: "#f2c14e", planes: [] },
+    { nombre: "Aventura", color: "#f08a4b", planes: [] },
+    { nombre: "Subido de tono", color: "#c8102e", planes: [] },
+  ],
 };

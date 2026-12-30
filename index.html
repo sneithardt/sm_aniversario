@@ -504,7 +504,19 @@
   <div class="galnav"><button id="galAnt" aria-label="Foto anterior">←</button><span id="galCont"></span><button id="galSig" aria-label="Foto siguiente">→</button></div>
 </div>
 
-<footer class="band">Continuará: los 12 meses, uno por poema.</footer>
+<section class="band" id="frasco">
+  <h2 class="sect-title">Un regalito más: nuestro frasco de planes 2027</h2>
+  <p class="lead">Como el frasco que me regalaste vos. Cada color es un tipo de plan, de los más tranqui a los más subidos de tono. Elegí un color y sacá un papelito.</p>
+  <svg class="jar" viewBox="0 0 200 240" aria-hidden="true">
+    <rect x="62" y="8" width="76" height="22" rx="6" fill="var(--gold)"/>
+    <rect x="70" y="30" width="60" height="14" fill="#e9eef5" opacity=".7"/>
+    <g id="frascoPapeles"></g>
+    <path d="M70 44h60c0 10 40 14 40 40v126c0 14-10 24-24 24H54c-14 0-24-10-24-24V84c0-26 40-30 40-40z" fill="#e9eef5" fill-opacity=".35" stroke="var(--soft)" stroke-width="3"/>
+    <path d="M48 96v100" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  </svg>
+  <div class="frascobtns" id="frascoBtns"></div>
+  <p class="papelito" id="papelito" aria-live="polite"></p>
+</section>
 
 <script src="datos.js"></script>
 <script src="script.js"></script>
