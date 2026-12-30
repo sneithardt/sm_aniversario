@@ -315,7 +315,7 @@ function confetti(){
   /* Muestra el papelito en el popup, con el color de su categoría */
   function mostrarPapel(plan,c=DATOS.frasco.find(x=>x.planes.includes(plan))){
     actual=plan;
-    out.textContent=plan||"No quedan papelitos de este color 💛";
+    out.textContent=plan||(c.planes?"No quedan papelitos de este color 💛":"El frasco está vacío 💛");
     if(plan&&fechas[plan]&&estados[plan]==="planificado")out.textContent+=` · ${dmy(fechas[plan])}`;
     acc.hidden=!plan;fechaBox.hidden=true;
     /* Se ocultan las opciones que no cambian nada. "Planificado" siempre está, para poder cambiar la fecha. */
@@ -352,6 +352,14 @@ function confetti(){
     };
     btns.append(b);
   });
+
+  /* Tocando el frasco sale un papelito de cualquier color, al azar */
+  const jar=document.querySelector("#frasco .jar");
+  jar.onclick=()=>{
+    const quedan=DATOS.frasco.flatMap(c=>c.planes.filter(p=>!estados[p]));
+    if(quedan.length)mostrarPapel(quedan[Math.floor(Math.random()*quedan.length)]);
+    else mostrarPapel(null,{color:"var(--gold)"});
+  };
 
   const cambiar=est=>{
     if(est)estados[actual]=est;else delete estados[actual];

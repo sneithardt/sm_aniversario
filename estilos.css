@@ -208,7 +208,8 @@ footer{text-align:center;color:var(--soft);font-family:Caveat,cursive;font-size:
 
 /* Frasco de planes */
 #frasco{text-align:center}
-.jar{width:min(60vw,220px);display:block;margin:0 auto 18px}
+.jar{width:min(60vw,220px);display:block;margin:0 auto 18px;cursor:pointer;transition:transform .15s}
+.jar:active{transform:scale(.96) rotate(-3deg)}
 .frascobtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .frascobtns button{min-height:44px;padding:0 16px;border-radius:22px;border:0;color:#fff;font-weight:700}
 .papelito{min-height:3em;margin:18px auto 0;max-width:340px;font-family:Fraunces,Georgia,serif;font-size:18px}
