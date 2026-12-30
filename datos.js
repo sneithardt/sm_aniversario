@@ -195,7 +195,10 @@ que nunca nos falte la compañía del otro.`,
       titulo: "Mayo 🩵",
       pregunta: "",
       respuesta: "",
-      fotos: [],
+      fotos: [
+        "fotos/mayo-1.jpg", "fotos/mayo-2.jpg", "fotos/mayo-3.jpg", "fotos/mayo-4.jpg", "fotos/mayo-5.jpg",
+        "fotos/mayo-6.jpg", "fotos/mayo-7.jpg", "fotos/mayo-8.jpg", "fotos/mayo-9.jpg", "fotos/mayo-10.jpg",
+      ],
       cancion: "",
       poema: `«Donde no hago pie» — Camila Orsi (120)
 
