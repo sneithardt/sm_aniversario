@@ -30,6 +30,9 @@ function show(i){
   cur=i;const [k,t]=notes[i];const [y,m,d]=k.split("-").map(Number);const dt=new Date(y,m-1,d);
   document.getElementById("pd").textContent=`${DIAS[dt.getDay()]} ${d} de ${MESES[m-1]} de ${y}`;
   document.getElementById("pt").textContent=t;
+  /* Si ese día tiene foto en fotosDiario, se muestra abajo de la nota */
+  const pf=document.getElementById("pfoto"),foto=DATOS.fotosDiario[k];
+  pf.hidden=!foto;if(foto)pf.src=foto;
   document.getElementById("prev").disabled=i===0;
   document.getElementById("next").disabled=i===notes.length-1;
   sheet.classList.add("open");

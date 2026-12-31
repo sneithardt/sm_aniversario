@@ -508,9 +508,13 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
     { foto: "fotos/comida-28.jpg", fecha: "19/11/2026", lugar: "", nota: "Ravioles con salsita boloñesa" },
     { foto: "fotos/comida-29.jpg", fecha: "11/12/2026", lugar: "", nota: "Tarta de zapallitos" },
   ],
+  /* Fotos para algunos días del diario: "AAAA-MM-DD": "ruta de la foto" */
+  fotosDiario: {
+    "2025-12-24": "fotos/diario-2025-12-24.jpg",
+  },
   flores: [
     { foto: "fotos/flor-1.jpg", fecha: "16/11/2025", lugar: "", nota: "" },
-    { foto: "", icono: "🌹", fecha: "16/11/2025", lugar: "", nota: "La segunda rosa, la de papel" },
+    { foto: "fotos/flor-papel.jpg", fecha: "16/11/2025", lugar: "", nota: "La segunda rosa, la de papel" },
     { foto: "fotos/flor-2.jpg", fecha: "15/01/2026", lugar: "", nota: "" },
     { foto: "fotos/flor-3.jpg", fecha: "14/02/2026", lugar: "", nota: "Nuestro primer Día de los Enamorados" },
     { foto: "fotos/flor-4.jpg", fecha: "19/03/2026", lugar: "", nota: "" },
