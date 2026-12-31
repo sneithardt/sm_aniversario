@@ -149,7 +149,13 @@ document.getElementById("reveal").onclick=()=>{
 };
 /* La lista de Mati guardada para los dos: si ya existe, se muestra apenas llega */
 dbP.then(db=>db&&db.doc("top10/mati").onSnapshot(snap=>{
-  if(!snap.exists)return;
+  /* Si en el guardado compartido no hay lista (por ejemplo, después de borrar las pruebas),
+     se limpia también la copia local y vuelve a aparecer el formulario vacío */
+  if(!snap.exists){
+    if(snap.metadata&&snap.metadata.fromCache)return;
+    try{localStorage.removeItem("top10")}catch(e){}
+    inputs.forEach(i=>i.value="");duo.hidden=true;turn.hidden=false;return;
+  }
   const lista=snap.data().lista;lista.forEach((v,i)=>inputs[i].value=v);showDuo(lista);
 },()=>{}));
 document.getElementById("edit").onclick=()=>{duo.hidden=true;turn.hidden=false};
