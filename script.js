@@ -89,7 +89,9 @@ function abrirGaleria(nombre){
   const fotos=DATOS[nombre];
   pista.replaceChildren(...fotos.map((f,i)=>{
     const d=document.createElement("div");d.className="galfoto";
-    const media=f.foto?Object.assign(document.createElement("img"),{src:f.foto,alt:f.nota||""}):Object.assign(document.createElement("div"),{className:"vacia",textContent:f.icono||`Foto ${i+1}`});
+    /* Si la foto termina en .mp4 es un video (con controles); si no, una imagen */
+    const media=f.foto.endsWith(".mp4")?Object.assign(document.createElement("video"),{src:f.foto,controls:true,playsInline:true,preload:"metadata"})
+      :f.foto?Object.assign(document.createElement("img"),{src:f.foto,alt:f.nota||""}):Object.assign(document.createElement("div"),{className:"vacia",textContent:f.icono||`Foto ${i+1}`});
     /* Título: la nota, o si no hay, el lugar. Abajo: fecha y lugar (si el lugar no se usó de título). */
     const t=document.createElement("b");t.textContent=f.nota||f.lugar||`#${i+1}`;
     const s=document.createElement("span");s.textContent=[f.fecha,f.nota?f.lugar:""].filter(Boolean).join(" · ");
@@ -103,7 +105,7 @@ pista.addEventListener("scroll",contarGaleria,{passive:true});
 const moverGaleria=d=>pista.scrollBy({left:d*pista.clientWidth,behavior:"smooth"});
 document.getElementById("galAnt").onclick=()=>moverGaleria(-1);
 document.getElementById("galSig").onclick=()=>moverGaleria(1);
-const cerrarGaleria=()=>{galeria.classList.remove("open");document.body.style.overflow=""};
+const cerrarGaleria=()=>{pista.querySelectorAll("video").forEach(v=>v.pause());galeria.classList.remove("open");document.body.style.overflow=""};
 document.getElementById("galCerrar").onclick=cerrarGaleria;
 document.addEventListener("keydown",e=>{if(!galeria.classList.contains("open"))return;
   if(e.key==="Escape")cerrarGaleria();if(e.key==="ArrowRight")moverGaleria(1);if(e.key==="ArrowLeft")moverGaleria(-1)});
