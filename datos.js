@@ -493,7 +493,7 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
     { foto: "fotos/comida-14.jpg", fecha: "02/05/2026", lugar: "", nota: "Tartita de pollo" },
     { foto: "fotos/comida-15.jpg", fecha: "03/05/2026", lugar: "", nota: "Milanesas con fideos rulitos con salsa de jamón y queso" },
     { foto: "fotos/comida-16.jpg", fecha: "23/05/2026", lugar: "", nota: "Taquitos de carne" },
-    { foto: "fotos/comida-17.mp4", fecha: "25/05/2026", lugar: "", nota: "Arroz con pollo" },
+    { foto: "fotos/comida-17.jpg", fecha: "25/05/2026", lugar: "", nota: "Arroz con pollo" },
     { foto: "fotos/comida-18.jpg", fecha: "04/06/2026", lugar: "", nota: "Risotto de pollo del churri" },
     { foto: "fotos/comida-19.jpg", fecha: "07/06/2026", lugar: "", nota: "Hamburguesitas con papines al horno" },
     { foto: "fotos/comida-20.jpg", fecha: "28/06/2026", lugar: "", nota: "Pollito al espiedo del Coto con papas a la crema" },
