@@ -187,7 +187,10 @@ footer{text-align:center;color:var(--soft);font-family:Caveat,cursive;font-size:
 .tirafotos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4px 18px;padding:0 4px 6px}
 .tirafotos img,.tirafotos video{flex:0 0 85%;height:min(52vh,380px);object-fit:cover;border-radius:12px;scroll-snap-align:center}
 .tirafotos>:only-child{flex-basis:100%}
-.fotoPoema{display:block;width:100%;border-radius:12px;margin:14px 0}
+/* Polaroid del poema: chiquita, marco blanco con más borde abajo y un poquito torcida */
+.polaroid{width:min(230px,70%);margin:18px auto 22px;padding:10px 10px 0;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);transform:rotate(-2.5deg);white-space:normal}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.polaroid figcaption{font:600 19px/1.15 Caveat,cursive;color:#3a2a2a;text-align:center;padding:10px 4px 14px}
 #cartaPoema{font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.65;white-space:pre-line}
 #cartaCancion{display:inline-block;margin-top:20px;font-weight:700;color:var(--blue)}
 

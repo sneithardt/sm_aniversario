@@ -175,7 +175,13 @@ function mostrarPoema(m){
   const [antes,despues]=m.poema.split("[foto]");
   const poema=document.getElementById("cartaPoema");
   poema.replaceChildren(antes.trimEnd());
-  if(despues!==undefined)poema.append(Object.assign(document.createElement("img"),{src:m.fotoPoema,alt:"",className:"fotoPoema"}),despues.trimStart());
+  if(despues!==undefined){
+    /* La foto va como polaroid: la imagen arriba y el texto escrito abajo, en el borde blanco */
+    const pol=document.createElement("figure");pol.className="polaroid";
+    pol.append(Object.assign(document.createElement("img"),{src:m.fotoPoema,alt:""}),
+      Object.assign(document.createElement("figcaption"),{textContent:m.textoPolaroid||""}));
+    poema.append(pol,despues.trimStart());
+  }
   const c=document.getElementById("cartaCancion");c.hidden=!m.cancion;if(m.cancion)c.href=m.cancion;
 }
 function abrirMes(n){

@@ -362,7 +362,8 @@ seguir eligiéndonos a los dos.`,
         "fotos/octubre-5.jpg", "fotos/octubre-6.jpg", "fotos/octubre-7.jpg", "fotos/octubre-8.jpg",
         "fotos/octubre-9.jpg", "fotos/octubre-10.jpg", "fotos/octubre-11.jpg",
       ],
-      fotoPoema: "fotos/octubre-foto.jpg",   // aparece donde dice [foto] en el poema
+      fotoPoema: "fotos/octubre-polaroid.jpg",   // aparece donde dice [foto] en el poema, como polaroid
+      textoPolaroid: "deseaba tener el amor más lindo del mundo y me llegó",   // lo que se lee abajo de la polaroid
       cancion: "",
       poema: `Cuando miro esta foto,
 [foto]
