@@ -505,7 +505,7 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
     { foto: "fotos/comida-26.jpg", fecha: "17/10/2026", lugar: "", nota: "Pollito al espiedo con boniatos y ensaladita" },
     { foto: "fotos/comida-27.jpg", fecha: "09/11/2026", lugar: "", nota: "Costillitas de cerdo con puré de boniato y café" },
     { foto: "fotos/comida-28.jpg", fecha: "19/11/2026", lugar: "", nota: "Ravioles con salsita boloñesa" },
-    { foto: "", icono: "🥧", fecha: "11/12/2026", lugar: "", nota: "Tarta de zapallitos" },
+    { foto: "fotos/comida-29.jpg", fecha: "11/12/2026", lugar: "", nota: "Tarta y calzón" },
   ],
   flores: [
     { foto: "fotos/flor-1.jpg", fecha: "16/11/2025", lugar: "", nota: "" },
