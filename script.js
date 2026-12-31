@@ -298,17 +298,29 @@ document.addEventListener("keydown",e=>{if(!sky.classList.contains("open"))retur
   if(e.key==="Escape")closeSky();if(e.key==="ArrowRight")go(si+1);if(e.key==="ArrowLeft")go(si-1)});
 
 const lock=document.getElementById("lock"),hint=document.getElementById("hint");
+const paso1=document.getElementById("paso1"),paso2=document.getElementById("paso2");
 let tries=0;
-try{if(localStorage.getItem("golazo")==="1")lock.classList.add("gone")}catch(e){}
+/* "2" = pasó los dos pasos en este navegador, así no se lo pide cada vez */
+try{if(localStorage.getItem("golazo")==="2")lock.classList.add("gone")}catch(e){}
+const sacudir=f=>{f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake")};
 document.getElementById("lockform").addEventListener("submit",e=>{
   e.preventDefault();
   const v=document.getElementById("answer").value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
   if(v.includes("golazo")){
-    try{localStorage.setItem("golazo","1")}catch(e){}
+    paso1.hidden=true;paso2.hidden=false;hint.textContent="";
+  }else{
+    tries++;sacudir(e.target);
+    hint.textContent=tries>=2?"Pista: 1 de enero, en una cancha. Empieza con G.":"Casi... probá de nuevo";
+  }
+});
+/* El input de tipo fecha devuelve siempre AAAA-MM-DD, elija como elija la fecha */
+document.getElementById("fechaform").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(document.getElementById("fechaClave").value==="2025-04-12"){
+    try{localStorage.setItem("golazo","2")}catch(e){}
     lock.classList.add("gone");confetti();
   }else{
-    tries++;const f=lock.querySelector("form");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");
-    hint.textContent=tries>=2?"Pista: 1 de enero, en una cancha. Empieza con G.":"Casi... probá de nuevo";
+    sacudir(e.target);hint.textContent="Esa no es... pensalo bien 💛";
   }
 });
 function confetti(){
