@@ -548,9 +548,42 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
   /* Frasco de planes 2027: 4 colores, de los planes más tranqui a los más subidos de tono.
      Para agregar un plan, escribilo entre comillas dentro de "planes", separado por comas. */
   frasco: [
-    { nombre: "Tranqui", color: "#7fb3d5", planes: ["Ir a conocer un bar nuevo", "Ir a cenar a un restaurante nuevo", "Ir a merendar a un café nuevo"] },
-    { nombre: "Salida", color: "#f2c14e", planes: ["Solomun juntos", "Massano juntos"] },
-    { nombre: "Aventura", color: "#f08a4b", planes: ["Escapada a Tandil", "Escapada a la costa"] },
-    { nombre: "Subido de tono", color: "#c8102e", planes: ["Comprarnos un autito", "Mudarnos juntos", "Sacar un pasaje de avión"] },
+    { nombre: "Tranqui", color: "#7fb3d5", planes: [
+      "Vale por ir a conocer un bar nuevo.",
+      "Vale por ir a cenar a un restaurante nuevo.",
+      "Vale por ir a merendar a un café nuevo.",
+      "Vale por un rol de canela en una cafetería que no conozcamos.",
+      "Vale por cocinar juntos una receta nueva para el recetario.",
+      "Vale por un desayuno en la cama.",
+      "Vale por un picnic en el parque.",
+      "Vale por una tarde de juegos de mesa.",
+      "Vale por una sesión de masajes.",
+    ] },
+    { nombre: "Salida", color: "#f2c14e", planes: [
+      "Vale por Solomun juntos.",
+      "Vale por Massano juntos.",
+      "Vale por ir a la cancha a ver a Boca.",
+      "Vale por ir a pasar el día a la Boca y conocer el museo de Boca.",
+      "Vale por ir a la jodita mano a mano.",
+      "Vale por conocer un bodegón nuevo.",
+      "Vale por ir al cine con pochoclos.",
+      "Vale por un recital juntos.",
+    ] },
+    { nombre: "Aventura", color: "#f08a4b", planes: [
+      "Vale por una escapada a Tandil.",
+      "Vale por una escapada a la costa.",
+      "Vale por una escapada a la montaña.",
+      "Vale por un fin de semana en Uruguay.",
+      "Vale por volver a Brasil.",
+      "Vale por un día en un parque acuático.",
+      "Vale por hacer kayak o rafting.",
+      "Vale por tirarnos en paracaídas o parapente.",
+    ] },
+    { nombre: "Subido de tono", color: "#c8102e", planes: [
+      "Vale por comprarnos un autito.",
+      "Vale por mudarnos juntos.",
+      "Vale por sacar un pasaje de avión.",
+      "Vale por armar juntos un ahorro para un gran viaje.",
+    ] },
   ],
 };
