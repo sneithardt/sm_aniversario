@@ -534,16 +534,16 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
   // ---------- MI TOP 10 ----------
   // En orden, del 1 al 10.
   topSofi: [
-    "Nuestra primera cita el 15/11/25, alguna magia pasó ese día",
-    "El día que nos reencontramos el 25/10/25",
-    "El día que nos conocimos 12/04/25",
+    "Nuestra primera cita el 15/11/25, alguna magia pasó ese día.",
+    "El día que nos reencontramos el 25/10/25.",
+    "El día que nos conocimos 12/04/25.",
     "Nuestra segunda cita porque ese día confirmé que no quería alejarme de vos jamás nunca.",
-    "La tarde que me regalaste los planes en papelitos, me hiciste muy feliz",
-    "El momento en el que te dije que te amaba",
-    "El increíble día que nos pusimos de novios 01/01/26, a pesar del “se me va a salir”",
-    "Muchos momentos en la montaña, pero sobre todo el primer día, esa primera subida donde confiabas más en mí que yo misma y me dabas fuerza para seguir",
-    "La noche que le pusimos el nombre a triannita",
-    "Cuando me despertás a besos, no importa cuándo, todas las veces son hermosas",
+    "La noche que le pusimos el nombre a triannita.",
+    "El momento en el que te dije que te amaba.",
+    "El increíble día que nos pusimos de novios 01/01/26, a pesar del “se me va a salir”.",
+    "Muchos momentos en la montaña, pero sobre todo el primer día, esa primera subida donde confiabas más en mí que yo misma y me dabas fuerza para seguir.",
+    "La tarde que me regalaste los planes en papelitos, me hiciste muy feliz.",
+    "Cuando me despertás a besos, no importa cuándo, todas las veces son hermosas.",
   ],
   /* Frasco de planes 2027: 4 colores, de los planes más tranqui a los más subidos de tono.
      Para agregar un plan, escribilo entre comillas dentro de "planes", separado por comas. */
