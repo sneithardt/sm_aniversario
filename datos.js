@@ -565,6 +565,7 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
       "Vale por conocer un bodegón nuevo.",
       "Vale por ir al cine con pochoclos.",
       "Vale por una tarde dibujando juntos.",
+      "Vale por una noche de detectives: comprar un juego de misterio y resolver el caso juntos.",
       "Vale por repetir nuestra primera cita: comida, musiquita, amor y mucho sexo.",
     ] },
     { nombre: "Salida", color: "#f2c14e", planes: [
