@@ -584,7 +584,7 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
       "Vale por un fin de semana en Uruguay.",
       "Vale por volver a Brasil.",
       "Vale por un día en un parque acuático.",
-      "Vale por hacer kayak o rafting.",
+      "Vale por hacer kayak, rafting o rappel.",
     ] },
     { nombre: "Grandes pasos", color: "#c8102e", planes: [
       "Vale por comprarnos un autito.",
