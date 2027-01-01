@@ -247,7 +247,7 @@ que le pone color a mis pinturas
 de grises y negros.
 
 Me acompaña ese solcito
-que aparece incluso cuando el cielo está nublado.
+que se asoma incluso cuando el cielo está nublado.
 
 Me acompaña ese jardinero
 que hace florecer hasta mis días más apagados.
