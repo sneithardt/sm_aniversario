@@ -586,6 +586,8 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
       "Vale por mudarnos juntos.",
       "Vale por sacar un pasaje de avión.",
       "Vale por armar juntos un ahorro para un gran viaje.",
+      "Vale por escribirnos una carta para abrir en nuestro quinto aniversario.",
+      "Vale por hacernos un tatuaje juntos.",
     ] },
   ],
 };
