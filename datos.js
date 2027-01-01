@@ -557,9 +557,8 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
       "Vale por ir a conocer un bar nuevo.",
       "Vale por ir a cenar a un restaurante nuevo.",
       "Vale por ir a merendar a un café nuevo.",
-      "Vale por un rol de canela en una cafetería que no conozcamos.",
+      "Vale por cocinar juntos los roles de canela que dijimos que íbamos a hacer y nunca hicimos.",
       "Vale por cocinar juntos una receta nueva para el recetario.",
-      "Vale por un desayuno en la cama.",
       "Vale por un picnic en el parque.",
       "Vale por una tarde de juegos de mesa.",
       "Vale por una sesión de masajes.",
@@ -571,6 +570,7 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
       "Vale por ir a pasar el día a la Boca y conocer el museo de Boca.",
       "Vale por ir a la jodita mano a mano.",
       "Vale por un recital juntos.",
+      "Vale por ir al teatro.",
     ] },
     { nombre: "Aventura", color: "#f08a4b", planes: [
       "Vale por una escapada a Tandil.",
