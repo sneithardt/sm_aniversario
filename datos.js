@@ -564,8 +564,8 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
       "Vale por una sesión de masajes.",
       "Vale por conocer un bodegón nuevo.",
       "Vale por ir al cine con pochoclos.",
-      "Vale por una tarde dibujando juntos, y que me enseñes.",
-      "Vale por repetir nuestra primera cita: ñoquis, cartas y música.",
+      "Vale por una tarde dibujando juntos.",
+      "Vale por repetir nuestra primera cita: comida, musiquita, amor y mucho sexo.",
     ] },
     { nombre: "Salida", color: "#f2c14e", planes: [
       "Vale por ir a la cancha a ver a Boca.",
