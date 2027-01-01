@@ -550,7 +550,7 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
     "La tarde que me regalaste los planes en papelitos, me hiciste muy feliz.",
     "Cuando me despertás a besos, no importa cuándo, todas las veces son hermosas.",
   ],
-  /* Frasco de planes 2027: 4 colores, de los planes más tranqui a los más subidos de tono.
+  /* Frasco de planes 2027: 4 colores, de los planes más tranqui a los grandes pasos.
      Para agregar un plan, escribilo entre comillas dentro de "planes", separado por comas. */
   frasco: [
     { nombre: "Tranqui", color: "#7fb3d5", planes: [
@@ -563,15 +563,13 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
       "Vale por un picnic en el parque.",
       "Vale por una tarde de juegos de mesa.",
       "Vale por una sesión de masajes.",
+      "Vale por conocer un bodegón nuevo.",
+      "Vale por ir al cine con pochoclos.",
     ] },
     { nombre: "Salida", color: "#f2c14e", planes: [
-      "Vale por Solomun juntos.",
-      "Vale por Massano juntos.",
       "Vale por ir a la cancha a ver a Boca.",
       "Vale por ir a pasar el día a la Boca y conocer el museo de Boca.",
       "Vale por ir a la jodita mano a mano.",
-      "Vale por conocer un bodegón nuevo.",
-      "Vale por ir al cine con pochoclos.",
       "Vale por un recital juntos.",
     ] },
     { nombre: "Aventura", color: "#f08a4b", planes: [
@@ -582,9 +580,8 @@ Que buen pacto hice antes de aceptar venir a vivirla, si el final era terminar c
       "Vale por volver a Brasil.",
       "Vale por un día en un parque acuático.",
       "Vale por hacer kayak o rafting.",
-      "Vale por tirarnos en paracaídas o parapente.",
     ] },
-    { nombre: "Subido de tono", color: "#c8102e", planes: [
+    { nombre: "Grandes pasos", color: "#c8102e", planes: [
       "Vale por comprarnos un autito.",
       "Vale por mudarnos juntos.",
       "Vale por sacar un pasaje de avión.",
